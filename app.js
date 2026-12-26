@@ -5,11 +5,11 @@
 const SITE_CONFIG = {
   githubUser: "SCOFRD",
   githubRepo: "silent-valley-demo",
-  releaseTag: "v0.1.0",
+  releaseTag: "v0.2.0",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
-  displayVersion: "v0.1.0 (Crash Site)",
-  displaySize: "1.82 GB ZIP"
+  displayVersion: "v0.2.0 (Crash Site)",
+  displaySize: "1.88 GB ZIP"
 };
 
 const SLIDES = [
@@ -93,6 +93,7 @@ const I18N = {
   en: {
     storeBrand: "SILENT VALLEY // DEMO STORE",
     navStore: "STORE",
+    navUpdates: "UPDATES",
     navAbout: "ABOUT",
     navSpecs: "SYSTEM SPECS",
     navRepo: "GITHUB",
@@ -108,9 +109,9 @@ const I18N = {
       "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
     metaStatusK: "BUILD STATUS:",
-    metaStatusV: "Free Playable Demo (v0.1)",
+    metaStatusV: "Free Playable Demo (v0.2)",
     metaDateK: "RELEASE DATE:",
-    metaDateV: "Dec 26, 2026",
+    metaDateV: "Dec 27, 2026",
     metaDevK: "DEVELOPER:",
     metaEngineK: "ENGINE:",
 
@@ -132,7 +133,7 @@ const I18N = {
 
     demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.82 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
+      "Free Windows 64-bit vertical slice (1.88 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
     btnDownloadR2: "Download (Cloudflare)",
     btnDownloadMirror: "Mirror (GitHub)",
@@ -141,9 +142,19 @@ const I18N = {
     notice1:
       "Extract the downloaded ZIP to a short path without special characters (e.g. C:\\Games\\SilentValley) and double-click SilentValley.exe.",
     notice2:
-      "No Unreal Engine installation required. Auto-saves every minute; press Esc anytime for graphics presets (Performance / Balanced / Ultra) or manual save.",
+      "No Unreal Engine installation required. Auto-saves every minute; press Esc anytime for graphics presets (Performance / Balanced / Ultra), DLSS & Frame Generation, or manual save.",
     notice3:
       "Language note: Current playable build UI and cockpit notes are in Simplified Chinese; English localization is planned.",
+
+    updatesHeading: "RECENT UPDATES",
+    updLatest: "LATEST",
+    updV2Date: "Dec 27, 2026",
+    updV2_1: "Added NVIDIA DLSS & Frame Generation toggles in the pause menu for smoother, sharper gameplay.",
+    updV2_2: "Upgraded campfire, torch, and wreckage fire & smoke visuals.",
+    updV2_3: "Added wading footsteps, new water splashes, and richer fire & gathering sound effects.",
+    updV2_4: "Updated the cockpit note with a handwritten style alongside scene and feel refinements.",
+    updV1Date: "Dec 26, 2026",
+    updV1_1: "First playable Crash Site demo release with survival vitals, campfire cooking, crafting, and dynamic weather.",
 
     aboutHeading: "ABOUT THIS GAME",
     aboutP1:
@@ -197,12 +208,15 @@ const I18N = {
     creditsHeli:
       'Helicopter wreckage adapted from <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">"Helicopter NYPD crash - Project Our Heritage"</a> by Aidin Salsabili, licensed under CC BY (modifications: livery, shape, separated parts).',
     creditsMega: "Foliage, rocks, and ground surfaces: Quixel Megascans / Megaplants (Fab).",
+    creditsFont:
+      'Handwritten note font: <a href="https://github.com/googlefonts/zhimangxing" target="_blank" rel="noopener noreferrer">Zhi Mang Xing</a> (SIL Open Font License 1.1).',
 
     badge1: "Single-player",
     badge2: "Free Playable Demo",
     badge3: "Auto-Save & Manual Save",
     badge4: "Dynamic Weather & Day/Night",
     badge5: "DirectX 12 · 3 Quality Presets",
+    badge6: "NVIDIA DLSS & Frame Generation",
 
     langCardTitle: "Languages:",
     langColUi: "Interface",
@@ -219,7 +233,7 @@ const I18N = {
     detSize: "DOWNLOAD SIZE:",
     sideDlR2: "Cloudflare R2 Fast Download →",
     sideDlGh: "GitHub Releases Mirror →",
-    sideRel: "View v0.1.0 Release Notes →",
+    sideRel: "View v0.2.0 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -231,6 +245,7 @@ const I18N = {
   zh: {
     storeBrand: "静默山谷 // 试玩展示页",
     navStore: "商店页",
+    navUpdates: "更新日志",
     navAbout: "关于游戏",
     navSpecs: "系统需求",
     navRepo: "GITHUB",
@@ -246,9 +261,9 @@ const I18N = {
       "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
     metaStatusK: "当前状态：",
-    metaStatusV: "免费可玩 Demo (v0.1)",
-    metaDateK: "发布日期：",
-    metaDateV: "2026 年 12 月 26 日",
+    metaStatusV: "免费可玩 Demo (v0.2)",
+    metaDateK: "更新日期：",
+    metaDateV: "2026 年 12 月 27 日",
     metaDevK: "开发者：",
     metaEngineK: "开发引擎：",
 
@@ -269,15 +284,25 @@ const I18N = {
     btnJumpDownload: "直达下载区 ↓",
 
     demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
-    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.82 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
+    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.88 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
     btnDownloadR2: "高速下载 (Cloudflare)",
     btnDownloadMirror: "备用线路 (GitHub)",
 
     noticeTitle: "运行方式与试玩说明",
     notice1: "将下载的 ZIP 压缩包解压到路径短、无中文和空格的文件夹（例如 C:\\Games\\SilentValley），双击 SilentValley.exe 即可运行。",
-    notice2: "无需安装虚幻引擎。游戏每分钟自动保存；随时按 Esc 可切换三档画质（流畅 / 均衡 / 极致）、调节鼠标灵敏度或手动存档。",
+    notice2: "无需安装虚幻引擎。游戏每分钟自动保存；随时按 Esc 可切换三档画质、开启 DLSS 与帧生成、调节鼠标灵敏度或手动存档。",
     notice3: "语言说明：当前试玩版游戏内界面与纸条为简体中文，后续计划加入英文本地化。",
+
+    updatesHeading: "更新日志",
+    updLatest: "最新",
+    updV2Date: "2026 年 12 月 27 日",
+    updV2_1: "暂停菜单新增 NVIDIA DLSS 与帧生成选项，支持显卡画面更清晰、帧率更流畅。",
+    updV2_2: "全面升级营火、火把与坠机残骸的火焰及烟雾视觉表现。",
+    updV2_3: "新增涉水脚步声、更多水花与燃烧音效，并优化了砍树和拾取等互动音效。",
+    updV2_4: "驾驶舱纸条换上更真实的手写字体，同时打磨了场景细节与游玩手感。",
+    updV1Date: "2026 年 12 月 26 日",
+    updV1_1: "首个坠机点可玩 Demo 发布，包含体征生存、营火烹饪、手工制作与动态天气体验。",
 
     aboutHeading: "关于这款游戏",
     aboutP1:
@@ -327,12 +352,15 @@ const I18N = {
     creditsHeli:
       '直升机残骸改自 <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">“Helicopter NYPD crash - Project Our Heritage”</a>，作者 Aidin Salsabili，许可 CC BY（改动：涂装、形状、拆分零件）。',
     creditsMega: "树木、岩石与地面素材：Quixel Megascans / Megaplants（Fab）。",
+    creditsFont:
+      '纸条手写体：<a href="https://github.com/googlefonts/zhimangxing" target="_blank" rel="noopener noreferrer">志莽行书（Zhi Mang Xing）</a>，SIL Open Font License 1.1。',
 
     badge1: "单人",
     badge2: "免费可玩 Demo",
     badge3: "自动保存与手动存档",
     badge4: "动态天气与昼夜轮替",
     badge5: "DirectX 12 · 三档画质",
+    badge6: "支持 NVIDIA DLSS 与帧生成",
 
     langCardTitle: "语言：",
     langColUi: "界面",
@@ -349,7 +377,7 @@ const I18N = {
     detSize: "压缩包大小：",
     sideDlR2: "Cloudflare R2 极速下载 →",
     sideDlGh: "GitHub Releases 备用下载 →",
-    sideRel: "查看 v0.1.0 版本发布说明 →",
+    sideRel: "查看 v0.2.0 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
@@ -588,7 +616,7 @@ function applyLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (!dict[key]) return;
-    if (key === "creditsHeli") {
+    if (key === "creditsHeli" || key === "creditsFont") {
       el.innerHTML = dict[key];
     } else {
       el.textContent = dict[key];
