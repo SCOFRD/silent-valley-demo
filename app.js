@@ -52,6 +52,30 @@ const SLIDES = [
     titleEn: "Recovered Cockpit Note & Valley Exploration",
     titleZh: "驾驶舱神秘纸条与山谷探索",
     svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#161b22"/><stop offset="100%" stop-color="#0b0f14"/></linearGradient></defs><rect width="800" height="450" fill="url(#s5)"/><g transform="translate(230 92) rotate(-2)"><rect width="340" height="250" rx="3" fill="#d8cfba"/><line x1="36" y1="0" x2="36" y2="250" stroke="#a83c34" stroke-opacity="0.35"/><g stroke="#384c66" stroke-opacity="0.2"><line x1="0" y1="54" x2="340" y2="54"/><line x1="0" y1="94" x2="340" y2="94"/><line x1="0" y1="134" x2="340" y2="134"/><line x1="0" y1="174" x2="340" y2="174"/><line x1="0" y1="214" x2="340" y2="214"/></g></g></svg>`
+  },
+  {
+    id: 6,
+    base: "assets/shot-6",
+    code: "SHOT 06 // MORNING FOREST",
+    titleEn: "First Light Through the Pines",
+    titleZh: "林间晨光",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a3222"/><stop offset="100%" stop-color="#0d0f0b"/></linearGradient></defs><rect width="800" height="450" fill="url(#s6)"/></svg>`
+  },
+  {
+    id: 7,
+    base: "assets/shot-7",
+    code: "SHOT 07 // MOUNTAIN LAKE",
+    titleEn: "Clear Skies Over the Mountain Lake",
+    titleZh: "晴日山湖",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b4a63"/><stop offset="100%" stop-color="#0c1a1c"/></linearGradient></defs><rect width="800" height="450" fill="url(#s7)"/></svg>`
+  },
+  {
+    id: 8,
+    base: "assets/shot-8",
+    code: "SHOT 08 // RAIN AT THE WRECK",
+    titleEn: "Rain Falling on the Wreckage",
+    titleZh: "雨中残骸",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27323a"/><stop offset="100%" stop-color="#0b0f0d"/></linearGradient></defs><rect width="800" height="450" fill="url(#s8)"/></svg>`
   }
 ];
 
@@ -378,6 +402,11 @@ function renderStage() {
   document.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
     btn.classList.toggle("active", idx === activeSlide);
     btn.setAttribute("aria-selected", idx === activeSlide ? "true" : "false");
+    // Slide the strip (not the page) so the active thumbnail stays in view
+    if (idx === activeSlide) {
+      const strip = btn.parentElement;
+      strip.scrollTo({ left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
+    }
   });
 
   if (indicator) {
