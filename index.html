@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silent Valley: Echo 417 — Playable UE5 Survival Demo</title>
+  <meta name="description" content="Silent Valley: Echo 417 — A first-person wilderness survival and mystery prototype built in Unreal Engine 5. Investigate the N-417FR crash site and survive the mountain valley." />
+  <meta property="og:title" content="Silent Valley: Echo 417 — Playable Demo" />
+  <meta property="og:description" content="Investigate the charred wreckage of helicopter N-417FR, brave dynamic storms, and uncover Experiment Log #32. Free Windows 64-bit UE5 demo." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient drifting embers canvas -->
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name" data-i18n="brand">SILENT VALLEY</span>
+        <span class="brand-code">N-417FR</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#story" data-i18n="navStory">The Wreck</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#features" data-i18n="navFeatures">Survival</a>
+        <a href="#controls" data-i18n="navControls">Controls</a>
+        <a href="#download" data-i18n="navDownload">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language">
+          <span class="lang-pill" data-lang="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-pill" data-lang="zh">中文</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" id="hero-backdrop">
+        <img id="hero-img" alt="" class="hero-custom-img" />
+        <div class="hero-mist" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="telemetry-bar">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="heroBadge">PLAYABLE PROTOTYPE · UNREAL ENGINE 5 · WINDOWS 64-BIT</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-main" data-i18n="titleMain">SILENT VALLEY</span>
+          <span class="title-sub" data-i18n="titleSub">ECHO 417</span>
+        </h1>
+
+        <p class="hero-lead" data-i18n="heroLead">
+          A research helicopter lies charred in a silent mountain valley. With no memory of how you survived the crash, gather timber, keep the campfire alive through freezing rain, and piece together who left you behind.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#download" class="btn btn-primary" id="hero-download-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="ctaDownload">Download Windows Demo</span>
+          </a>
+          <a href="#gallery" class="btn btn-ghost">
+            <span data-i18n="ctaExplore">Explore the Valley</span>
+          </a>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaBuildLabel">BUILD</span>
+            <span class="meta-val" id="meta-version">v0.1 Crash Site</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaSizeLabel">ARCHIVE</span>
+            <span class="meta-val" id="meta-size">~1.9 GB ZIP</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaPlatformLabel">PLATFORM</span>
+            <span class="meta-val">Windows 10/11 · DX12</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="metaLangLabel">IN-GAME UI</span>
+            <span class="meta-val" data-i18n="metaLangVal">Simplified Chinese</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#story" class="scroll-cue" aria-label="Scroll down">
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Story & The Torn Note -->
+    <section id="story" class="section story-section">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <p class="section-eyebrow" data-i18n="storyEyebrow">01 // CRASH SITE LOG</p>
+          <h2 class="section-title" data-i18n="storyTitle">Helicopter N-417FR</h2>
+          <p class="body-text" data-i18n="storyP1">
+            Civilian research livery, fuselage blackened by impact, tail boom sheared clean off. Inside the cockpit, there are only signs of a single occupant—yourself.
+          </p>
+          <p class="body-text" data-i18n="storyP2">
+            The flight control module's indicator LED is still blinking. With a wrench from the thrown blue toolbox, it can still be salvaged. Wedged beside the instrument panel sits a dust-covered folded page torn from a field notebook:
+          </p>
+
+          <div class="vitals-preview" aria-label="Survival vitals overview">
+            <div class="vital-row">
+              <span class="vital-name" data-i18n="vitalHp">HEALTH</span>
+              <div class="vital-track"><div class="vital-fill fill-hp" style="width: 82%"></div></div>
+              <span class="vital-num">82</span>
+            </div>
+            <div class="vital-row">
+              <span class="vital-name" data-i18n="vitalFood">HUNGER</span>
+              <div class="vital-track"><div class="vital-fill fill-food" style="width: 64%"></div></div>
+              <span class="vital-num">64</span>
+            </div>
+            <div class="vital-row">
+              <span class="vital-name" data-i18n="vitalWater">THIRST</span>
+              <div class="vital-track"><div class="vital-fill fill-water" style="width: 58%"></div></div>
+              <span class="vital-num">58</span>
+            </div>
+            <div class="vital-row">
+              <span class="vital-name" data-i18n="vitalHeat">WARMTH</span>
+              <div class="vital-track"><div class="vital-fill fill-heat" style="width: 47%"></div></div>
+              <span class="vital-num">47</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-wrapper">
+          <article class="torn-note" aria-label="Recovered cockpit note">
+            <div class="note-header">
+              <span class="note-tag">RECOVERED ARTIFACT // COCKPIT</span>
+              <span class="note-id">LOG #32 REF</span>
+            </div>
+            <blockquote class="note-quote" data-i18n="noteQuote">
+              "Chen Yu, if the seventh day arrives and you've lost your memory again, go back to the northeast tent and read Experiment Log #32. Don't forget why we stayed here."
+            </blockquote>
+            <p class="note-after" data-i18n="noteAfter">
+              ...Chen Yu? Is that my name?
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="galleryEyebrow">02 // FIELD VISUALS</p>
+            <h2 class="section-title" data-i18n="galleryTitle">Inside the Valley</h2>
+          </div>
+          <p class="section-desc" data-i18n="galleryDesc">
+            Rendered in real time on Unreal Engine 5. Click any frame to inspect full size.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Cards populated / enhanced by app.js with automatic local image detection -->
+          <figure class="shot-card" data-shot="1" data-src="assets/shot-1.jpg" tabindex="0">
+            <div class="shot-media">
+              <img alt="Crash Site N-417FR" loading="lazy" />
+              <div class="shot-fallback fallback-crash" aria-hidden="true">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#192018"/>
+                      <stop offset="55%" stop-color="#111510"/>
+                      <stop offset="100%" stop-color="#090b08"/>
+                    </linearGradient>
+                    <radialGradient id="ember1" cx="55%" cy="68%" r="36%">
+                      <stop offset="0%" stop-color="#e07519" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#e07519" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#g1)"/>
+                  <rect width="640" height="360" fill="url(#ember1)"/>
+                  <path d="M0 240 L110 185 L220 225 L360 160 L510 215 L640 175 L640 360 L0 360 Z" fill="#0d110c"/>
+                  <path d="M0 275 L150 245 L310 268 L480 232 L640 265 L640 360 L0 360 Z" fill="#080a07"/>
+                  <g stroke="#cfc9b8" stroke-opacity="0.16" fill="none">
+                    <line x1="24" y1="24" x2="54" y2="24"/><line x1="24" y1="24" x2="24" y2="54"/>
+                    <line x1="616" y1="336" x2="586" y2="336"/><line x1="616" y1="336" x2="616" y2="306"/>
+                  </g>
+                </svg>
+                <div class="fallback-label">
+                  <span class="fallback-code">CAM 01 · 44°17'N</span>
+                  <span class="fallback-hint" data-i18n="shotPlaceholder">Add assets/shot-1.jpg</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="shot-caption">
+              <strong data-i18n="shot1Title">The N-417FR Wreckage</strong>
+              <span data-i18n="shot1Sub">Salvage tools, inspect the flight control module, and uncover the cockpit note.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-shot="2" data-src="assets/shot-2.jpg" tabindex="0">
+            <div class="shot-media">
+              <img alt="Campfire and Night Survival" loading="lazy" />
+              <div class="shot-fallback fallback-fire" aria-hidden="true">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0d1012"/>
+                      <stop offset="100%" stop-color="#090907"/>
+                    </linearGradient>
+                    <radialGradient id="ember2" cx="50%" cy="76%" r="48%">
+                      <stop offset="0%" stop-color="#ff8c24" stop-opacity="0.58"/>
+                      <stop offset="50%" stop-color="#c05c12" stop-opacity="0.18"/>
+                      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#g2)"/>
+                  <rect width="640" height="360" fill="url(#ember2)"/>
+                  <path d="M0 290 Q320 265 640 295 L640 360 L0 360 Z" fill="#070806"/>
+                  <g stroke="#cfc9b8" stroke-opacity="0.16" fill="none">
+                    <line x1="24" y1="24" x2="54" y2="24"/><line x1="24" y1="24" x2="24" y2="54"/>
+                    <line x1="616" y1="336" x2="586" y2="336"/><line x1="616" y1="336" x2="616" y2="306"/>
+                  </g>
+                </svg>
+                <div class="fallback-label">
+                  <span class="fallback-code">CAM 02 · 22:10</span>
+                  <span class="fallback-hint" data-i18n="shotPlaceholder2">Add assets/shot-2.jpg</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="shot-caption">
+              <strong data-i18n="shot2Title">Hearth Against the Cold</strong>
+              <span data-i18n="shot2Sub">Feed the campfire with dry sticks, roast rabbit or mushrooms, boil water, and rest until dawn.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-shot="3" data-src="assets/shot-3.jpg" tabindex="0">
+            <div class="shot-media">
+              <img alt="Dynamic Weather and Lake" loading="lazy" />
+              <div class="shot-fallback fallback-rain" aria-hidden="true">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#141c21"/>
+                      <stop offset="60%" stop-color="#0f1517"/>
+                      <stop offset="100%" stop-color="#090d0e"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#g3)"/>
+                  <path d="M0 230 L170 190 L330 220 L490 178 L640 212 L640 360 L0 360 Z" fill="#0b1011"/>
+                  <rect x="0" y="268" width="640" height="92" fill="#0d161b" opacity="0.85"/>
+                  <g stroke="#9ab4c4" stroke-opacity="0.22" stroke-width="1">
+                    <line x1="90" y1="20" x2="72" y2="110"/><line x1="210" y1="40" x2="192" y2="140"/>
+                    <line x1="360" y1="10" x2="342" y2="120"/><line x1="500" y1="30" x2="482" y2="145"/>
+                  </g>
+                  <g stroke="#cfc9b8" stroke-opacity="0.16" fill="none">
+                    <line x1="24" y1="24" x2="54" y2="24"/><line x1="24" y1="24" x2="24" y2="54"/>
+                    <line x1="616" y1="336" x2="586" y2="336"/><line x1="616" y1="336" x2="616" y2="306"/>
+                  </g>
+                </svg>
+                <div class="fallback-label">
+                  <span class="fallback-code">CAM 03 · 6°C RAIN</span>
+                  <span class="fallback-hint" data-i18n="shotPlaceholder3">Add assets/shot-3.jpg</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="shot-caption">
+              <strong data-i18n="shot3Title">Living Weather &amp; Valley Lake</strong>
+              <span data-i18n="shot3Sub">Shifting skies, dynamic wind, and rainstorms that douse open fires—or fill your steel cup and wooden bucket.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-shot="4" data-src="assets/shot-4.jpg" tabindex="0">
+            <div class="shot-media">
+              <img alt="Crafting and Inventory" loading="lazy" />
+              <div class="shot-fallback fallback-craft" aria-hidden="true">
+                <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#171913"/>
+                      <stop offset="100%" stop-color="#0a0c09"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="url(#g4)"/>
+                  <g fill="none" stroke="#cfc9b8" stroke-opacity="0.14">
+                    <rect x="110" y="75" width="180" height="210" rx="4"/>
+                    <rect x="315" y="75" width="215" height="60" rx="4"/>
+                    <rect x="315" y="150" width="215" height="60" rx="4"/>
+                    <rect x="315" y="225" width="215" height="60" rx="4"/>
+                  </g>
+                  <rect x="128" y="95" width="44" height="44" rx="2" fill="#e07519" fill-opacity="0.28" stroke="#e07519" stroke-opacity="0.7"/>
+                  <g stroke="#cfc9b8" stroke-opacity="0.16" fill="none">
+                    <line x1="24" y1="24" x2="54" y2="24"/><line x1="24" y1="24" x2="24" y2="54"/>
+                    <line x1="616" y1="336" x2="586" y2="336"/><line x1="616" y1="336" x2="616" y2="306"/>
+                  </g>
+                </svg>
+                <div class="fallback-label">
+                  <span class="fallback-code">CAM 04 · FIELD PACK</span>
+                  <span class="fallback-hint" data-i18n="shotPlaceholder4">Add assets/shot-4.jpg</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="shot-caption">
+              <strong data-i18n="shot4Title">Tactile Field Crafting</strong>
+              <span data-i18n="shot4Sub">Lash stone axes, twist grass fiber into rope, set rabbit snares, and sew warm pelt vests.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section features-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow" data-i18n="featEyebrow">03 // CORE MECHANICS</p>
+            <h2 class="section-title" data-i18n="featTitle">Survive the Quiet</h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-idx">01</span>
+            <h3 data-i18n="f1Title">Unforgiving Mountain Vitals</h3>
+            <p data-i18n="f1Desc">
+              Balance health, hunger, thirst, stamina, and body warmth. Raw mushrooms or uncooked rabbit meat bring stomach illness; freezing rain drains warmth fast unless you find shelter or layer up.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-idx">02</span>
+            <h3 data-i18n="f2Title">Hands-On Wilderness Crafting</h3>
+            <p data-i18n="f2Desc">
+              Fell pines for logs and flammable resin, craft 7-minute resin torches, weave grass cloaks and rabbit-pelt vests, set baited snares, and seal wooden buckets to catch clean rainwater.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-idx">03</span>
+            <h3 data-i18n="f3Title">Dynamic Day, Night &amp; Storms</h3>
+            <p data-i18n="f3Desc">
+              Watch temperatures fall as dusk settles over the valley. Rain can extinguish an exposed campfire mid-cook, forcing you to plan fuel, food, and shelter before night closes in.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-idx">04</span>
+            <h3 data-i18n="f4Title">A Forgotten 7-Day Cycle</h3>
+            <p data-i18n="f4Desc">
+              Explore the N-417FR crash site vertical slice, salvage intact avionics, follow directional compass leads, and uncover what happened before you woke up in the wreckage.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls & System Requirements -->
+    <section id="controls" class="section specs-section">
+      <div class="container specs-grid">
+        <div class="panel-box">
+          <p class="section-eyebrow" data-i18n="ctrlEyebrow">04 // CONTROLS</p>
+          <h2 class="panel-title" data-i18n="ctrlTitle">Key Bindings</h2>
+
+          <ul class="key-list">
+            <li><kbd>W A S D</kbd><span data-i18n="kMove">Move</span></li>
+            <li><kbd>Space</kbd><span data-i18n="kJump">Jump</span></li>
+            <li><kbd>Shift</kbd><span data-i18n="kSprint">Sprint</span></li>
+            <li><kbd>C</kbd><span data-i18n="kSneak">Sneak</span></li>
+            <li><kbd>E</kbd><span data-i18n="kInteract">Interact / Hold to Gather</span></li>
+            <li><kbd>Tab</kbd><span data-i18n="kInv">Inventory &amp; Crafting</span></li>
+            <li><kbd>J</kbd><span data-i18n="kNote">Read Recovered Note</span></li>
+            <li><kbd>1</kbd> + <kbd>LMB</kbd><span data-i18n="kAxe">Equip &amp; Swing Stone Axe</span></li>
+            <li><kbd>3</kbd><span data-i18n="kTorch">Light / Extinguish Torch</span></li>
+            <li><kbd>Esc</kbd><span data-i18n="kPause">Pause, Graphics Presets &amp; Save</span></li>
+          </ul>
+        </div>
+
+        <div class="panel-box">
+          <p class="section-eyebrow" data-i18n="specEyebrow">05 // REQUIREMENTS</p>
+          <h2 class="panel-title" data-i18n="specTitle">System Specs</h2>
+
+          <dl class="spec-list">
+            <div>
+              <dt data-i18n="sOsLabel">Operating System</dt>
+              <dd>Windows 10 / 11 (64-bit)</dd>
+            </div>
+            <div>
+              <dt data-i18n="sGpuLabel">Graphics</dt>
+              <dd data-i18n="sGpuVal">DirectX 12 dedicated GPU — Estimated min RTX 2060 / RX 6600 (Verified on RTX 4070)</dd>
+            </div>
+            <div>
+              <dt data-i18n="sStorageLabel">Storage</dt>
+              <dd data-i18n="sStorageVal">~2.2 GB extracted disk space (No Unreal Engine installation required)</dd>
+            </div>
+            <div>
+              <dt data-i18n="sPerfLabel">Performance Tip</dt>
+              <dd data-i18n="sPerfVal">Press Esc in-game to switch between Performance, Balanced, and Ultra presets or adjust mouse sensitivity.</dd>
+            </div>
+            <div>
+              <dt data-i18n="sLangLabel">Current Build Language</dt>
+              <dd data-i18n="sLangVal">In-game UI &amp; notes are currently in Simplified Chinese. English localization is planned.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section download-section">
+      <div class="container">
+        <div class="download-card">
+          <div class="download-main">
+            <p class="section-eyebrow" data-i18n="dlEyebrow">06 // FREE PLAYABLE DEMO</p>
+            <h2 class="section-title" data-i18n="dlTitle">Download &amp; Play</h2>
+            <p class="body-text" data-i18n="dlDesc">
+              Hosted on GitHub Releases for fast, direct global downloads—no account, no launcher, and no speed limits.
+            </p>
+
+            <div class="dl-actions">
+              <a id="primary-download-link" href="#" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dlBtn">Download ZIP (Windows 64-bit)</span>
+              </a>
+              <a id="releases-page-link" href="#" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="dlAllReleases">View Release Notes on GitHub</span>
+              </a>
+            </div>
+
+            <p id="download-notice" class="dl-notice" hidden></p>
+          </div>
+
+          <div class="download-steps">
+            <h3 data-i18n="dlHowTitle">How to Run</h3>
+            <ol>
+              <li data-i18n="dlStep1">Download the compressed archive from the button on the left.</li>
+              <li data-i18n="dlStep2">Extract it to a short folder path without special characters (for example, <code>C:\Games\SilentValley</code>).</li>
+              <li data-i18n="dlStep3">Double-click <code>SilentValley.exe</code> to launch. Auto-save runs every minute, and you can manually save anytime via <code>Esc</code>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Asset Attribution -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong data-i18n="footerTitle">Silent Valley: Echo 417</strong>
+        <p data-i18n="footerSub">Independent Unreal Engine 5 playable vertical slice.</p>
+      </div>
+
+      <div class="footer-credits">
+        <h4 data-i18n="creditsTitle">Asset Attribution</h4>
+        <p data-i18n="creditsHeli">
+          Helicopter wreckage adapted from <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">"Helicopter NYPD crash - Project Our Heritage"</a> by Aidin Salsabili, licensed under CC BY (modifications: livery, shape, separated parts).
+        </p>
+        <p data-i18n="creditsMega">
+          Foliage, rocks, and ground surfaces: Quixel Megascans / Megaplants (Fab).
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
