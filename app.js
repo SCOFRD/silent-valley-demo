@@ -1,224 +1,264 @@
 /* ==========================================================================
-   Silent Valley: Echo 417 — Site Config & Bilingual Script
+   Silent Valley: Echo 417 — Steam-Style Store Page Script
    ========================================================================== */
 
-/**
- * 只需修改这里！上传完 GitHub Release 后，把你的用户名、仓库名和版本填进去即可：
- * Only edit this block after creating your GitHub Release!
- */
 const SITE_CONFIG = {
-  // 例如: "your-github-username"
   githubUser: "SCOFRD",
-  // 例如: "silent-valley-demo"
   githubRepo: "silent-valley-demo",
-  // 例如: "v0.1.0"
   releaseTag: "v0.1.0",
-  // 上传到 GitHub Release 的压缩包文件名
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
-  // 展示在页面上的版本与体积
-  displayVersion: "v0.1 Crash Site",
+  displayVersion: "v0.1.0 (Crash Site)",
   displaySize: "1.79 GB ZIP"
 };
 
+const SLIDES = [
+  {
+    id: 1,
+    base: "assets/shot-1",
+    code: "SHOT 01 // N-417FR CRASH SITE",
+    titleEn: "The N-417FR Helicopter Wreckage",
+    titleZh: "N-417FR 坠机残骸现场",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2621"/><stop offset="55%" stop-color="#121814"/><stop offset="100%" stop-color="#090c0a"/></linearGradient><radialGradient id="s1e" cx="56%" cy="68%" r="40%"><stop offset="0%" stop-color="#df7418" stop-opacity="0.48"/><stop offset="100%" stop-color="#df7418" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#s1)"/><rect width="800" height="450" fill="url(#s1e)"/><path d="M0 300 L140 230 L280 280 L450 200 L640 265 L800 220 L800 450 L0 450 Z" fill="#0d120e"/><path d="M0 345 L200 310 L420 335 L620 295 L800 330 L800 450 L0 450 Z" fill="#080a08"/></svg>`
+  },
+  {
+    id: 2,
+    base: "assets/shot-2",
+    code: "SHOT 02 // NIGHT CAMPFIRE",
+    titleEn: "Campfire Warmth & Wilderness Cooking",
+    titleZh: "寒夜营火取暖与野外烹饪",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d131a"/><stop offset="100%" stop-color="#090a08"/></linearGradient><radialGradient id="s2e" cx="50%" cy="76%" r="48%"><stop offset="0%" stop-color="#ff8c24" stop-opacity="0.58"/><stop offset="50%" stop-color="#c05c12" stop-opacity="0.18"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#s2)"/><rect width="800" height="450" fill="url(#s2e)"/><path d="M0 360 Q400 330 800 365 L800 450 L0 450 Z" fill="#070806"/></svg>`
+  },
+  {
+    id: 3,
+    base: "assets/shot-3",
+    code: "SHOT 03 // DYNAMIC WEATHER & LAKE",
+    titleEn: "Shifting Storms, Wind & Mountain Lake",
+    titleZh: "动态风雨天气与山谷湖泊",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#17232c"/><stop offset="62%" stop-color="#10181d"/><stop offset="100%" stop-color="#090e11"/></linearGradient></defs><rect width="800" height="450" fill="url(#s3)"/><path d="M0 285 L210 235 L420 272 L620 220 L800 262 L800 450 L0 450 Z" fill="#0b1114"/><rect x="0" y="334" width="800" height="116" fill="#0e1920" opacity="0.88"/><g stroke="#9ab4c4" stroke-opacity="0.22" stroke-width="1.2"><line x1="120" y1="20" x2="96" y2="140"/><line x1="280" y1="45" x2="256" y2="175"/><line x1="470" y1="15" x2="446" y2="155"/><line x1="650" y1="35" x2="626" y2="180"/></g></svg>`
+  },
+  {
+    id: 4,
+    base: "assets/shot-4",
+    code: "SHOT 04 // INVENTORY & CRAFTING",
+    titleEn: "Tactile Field Pack & Survival Crafting",
+    titleZh: "背包管理与荒野手工制作",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#191c15"/><stop offset="100%" stop-color="#0a0d09"/></linearGradient></defs><rect width="800" height="450" fill="url(#s4)"/><g fill="none" stroke="#cfc9b8" stroke-opacity="0.16"><rect x="130" y="95" width="230" height="260" rx="4"/><rect x="395" y="95" width="275" height="74" rx="4"/><rect x="395" y="188" width="275" height="74" rx="4"/><rect x="395" y="281" width="275" height="74" rx="4"/></g><rect x="152" y="118" width="54" height="54" rx="3" fill="#df7418" fill-opacity="0.3" stroke="#df7418" stroke-opacity="0.8"/></svg>`
+  },
+  {
+    id: 5,
+    base: "assets/shot-5",
+    code: "SHOT 05 // EXPERIMENT LOG #32",
+    titleEn: "Recovered Cockpit Note & Valley Exploration",
+    titleZh: "驾驶舱神秘纸条与山谷探索",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#161b22"/><stop offset="100%" stop-color="#0b0f14"/></linearGradient></defs><rect width="800" height="450" fill="url(#s5)"/><g transform="translate(230 92) rotate(-2)"><rect width="340" height="250" rx="3" fill="#d8cfba"/><line x1="36" y1="0" x2="36" y2="250" stroke="#a83c34" stroke-opacity="0.35"/><g stroke="#384c66" stroke-opacity="0.2"><line x1="0" y1="54" x2="340" y2="54"/><line x1="0" y1="94" x2="340" y2="94"/><line x1="0" y1="134" x2="340" y2="134"/><line x1="0" y1="174" x2="340" y2="174"/><line x1="0" y1="214" x2="340" y2="214"/></g></g></svg>`
+  }
+];
+
 const I18N = {
   en: {
-    brand: "SILENT VALLEY",
-    navStory: "The Wreck",
-    navGallery: "Gallery",
-    navFeatures: "Survival",
-    navControls: "Controls",
-    navDownload: "Download",
+    storeBrand: "SILENT VALLEY // DEMO STORE",
+    navStore: "STORE",
+    navAbout: "ABOUT",
+    navSpecs: "SYSTEM SPECS",
+    navRepo: "GITHUB",
 
-    heroBadge: "PLAYABLE PROTOTYPE · UNREAL ENGINE 5 · WINDOWS 64-BIT",
-    titleMain: "SILENT VALLEY",
-    titleSub: "ECHO 417",
-    heroLead:
-      "A research helicopter lies charred in a silent mountain valley. With no memory of how you survived the crash, gather timber, keep the campfire alive through freezing rain, and piece together who left you behind.",
-    ctaDownload: "Download Windows Demo",
-    ctaExplore: "Explore the Valley",
+    crumbAll: "All Games",
+    crumbGenre: "Survival & Mystery",
+    gameTitle: "Silent Valley: Echo 417",
+    hubBtn: "Release Hub",
 
-    metaBuildLabel: "BUILD",
-    metaSizeLabel: "ARCHIVE",
-    metaPlatformLabel: "PLATFORM",
-    metaLangLabel: "IN-GAME UI",
-    metaLangVal: "Simplified Chinese",
+    capsuleMain: "SILENT VALLEY",
+    capsuleSub: "ECHO 417",
+    shortDesc:
+      "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
-    storyEyebrow: "01 // CRASH SITE LOG",
-    storyTitle: "Helicopter N-417FR",
-    storyP1:
-      "Civilian research livery, fuselage blackened by impact, tail boom sheared clean off. Inside the cockpit, there are only signs of a single occupant—yourself.",
-    storyP2:
-      "The flight control module's indicator LED is still blinking. With a wrench from the thrown blue toolbox, it can still be salvaged. Wedged beside the instrument panel sits a dust-covered folded page torn from a field notebook:",
+    metaStatusK: "BUILD STATUS:",
+    metaStatusV: "Free Playable Demo (v0.1)",
+    metaDateK: "RELEASE DATE:",
+    metaDateV: "Dec 26, 2026",
+    metaDevK: "DEVELOPER:",
+    metaEngineK: "ENGINE:",
 
-    vitalHp: "HEALTH",
-    vitalFood: "HUNGER",
-    vitalWater: "THIRST",
-    vitalHeat: "WARMTH",
+    tagsLabel: "Popular user-defined tags for this product:",
+    tag1: "Survival",
+    tag2: "First-Person",
+    tag3: "Crafting",
+    tag4: "Mystery",
+    tag5: "Atmospheric",
+    tag6: "Singleplayer",
+    tag7: "Unreal Engine 5",
+    tag8: "Indie",
 
+    btnShare: "Share Page Link",
+    btnCopied: "Link Copied!",
+    btnFeedback: "Send Feedback / Bug Report",
+    btnStar: "GitHub Repository",
+    btnJumpDownload: "Jump to Download ↓",
+
+    demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
+    demoBoxSub:
+      "Free Windows 64-bit vertical slice (1.79 GB ZIP) · Direct high-speed download via GitHub Releases",
+    freeLabel: "Free",
+    btnDownloadNow: "Download",
+    btnReleaseNotes: "Release Info",
+
+    noticeTitle: "How to Run & Prototype Notes",
+    notice1:
+      "Extract the downloaded ZIP to a short path without special characters (e.g. C:\\Games\\SilentValley) and double-click SilentValley.exe.",
+    notice2:
+      "No Unreal Engine installation required. Auto-saves every minute; press Esc anytime for graphics presets (Performance / Balanced / Ultra) or manual save.",
+    notice3:
+      "Language note: Current playable build UI and cockpit notes are in Simplified Chinese; English localization is planned.",
+
+    aboutHeading: "ABOUT THIS GAME",
+    aboutP1:
+      "Civilian research helicopter N-417FR lies charred in an isolated mountain valley, its tail boom sheared clean off. Inside the cockpit, there are only traces of a single survivor—yourself. The flight control module's indicator LED is still blinking, waiting to be salvaged with a wrench from the thrown toolbox.",
     noteQuote:
       "\"Chen Yu, if the seventh day arrives and you've lost your memory again, go back to the northeast tent and read Experiment Log #32. Don't forget why we stayed here.\"",
     noteAfter: "...Chen Yu? Is that my name?",
+    keyFeaturesHeading: "Key Features in This Playable Demo",
+    feat1B: "Unforgiving Mountain Vitals:",
+    feat1T:
+      "Manage Health, Hunger, Thirst, Stamina, and Body Warmth. Raw mushrooms or uncooked rabbit meat cause stomach illness, while soaking rain and night chills rapidly drain warmth.",
+    feat2B: "Hands-On Wilderness Crafting:",
+    feat2T:
+      "Gather sticks, stone, pine resin, and grass fibers to lash stone axes, craft 7-minute resin torches, weave grass cloaks and rabbit-pelt vests, place baited rabbit snares, and build resin-sealed rainwater buckets.",
+    feat3B: "Campfire Cooking & Rest:",
+    feat3T:
+      "Feed your hearth with timber, roast rabbit meat and mushrooms, boil clean drinking water, brew dandelion soup to restore warmth, and rest until dawn—if the rain doesn't douse your flames first.",
+    feat4B: "Dynamic Skies, Wind & Mystery:",
+    feat4T:
+      "Experience real-time day/night temperature drops, shifting storms, directional compass leads, and the opening Crash Site vertical slice of Silent Valley.",
 
-    galleryEyebrow: "02 // FIELD VISUALS",
-    galleryTitle: "Inside the Valley",
-    galleryDesc:
-      "Rendered in real time on Unreal Engine 5. Click any screenshot to inspect full size.",
-    shotPlaceholder: "Add assets/shot-1.jpg",
-    shotPlaceholder2: "Add assets/shot-2.jpg",
-    shotPlaceholder3: "Add assets/shot-3.jpg",
-    shotPlaceholder4: "Add assets/shot-4.jpg",
-    shot1Title: "The N-417FR Wreckage",
-    shot1Sub:
-      "Salvage tools, inspect the flight control module, and uncover the cockpit note.",
-    shot2Title: "Hearth Against the Cold",
-    shot2Sub:
-      "Feed the campfire with dry sticks, roast rabbit or mushrooms, boil water, and rest until dawn.",
-    shot3Title: "Living Weather & Valley Lake",
-    shot3Sub:
-      "Shifting skies, dynamic wind, and rainstorms that douse open fires—or fill your steel cup and wooden bucket.",
-    shot4Title: "Tactile Field Crafting",
-    shot4Sub:
-      "Lash stone axes, twist grass fiber into rope, set rabbit snares, and sew warm pelt vests.",
-
-    featEyebrow: "03 // CORE MECHANICS",
-    featTitle: "Survive the Quiet",
-    f1Title: "Unforgiving Mountain Vitals",
-    f1Desc:
-      "Balance health, hunger, thirst, stamina, and body warmth. Raw mushrooms or uncooked rabbit meat bring stomach illness; freezing rain drains warmth fast unless you find shelter or layer up.",
-    f2Title: "Hands-On Wilderness Crafting",
-    f2Desc:
-      "Fell pines for logs and flammable resin, craft 7-minute resin torches, weave grass cloaks and rabbit-pelt vests, set baited snares, and seal wooden buckets to catch clean rainwater.",
-    f3Title: "Dynamic Day, Night & Storms",
-    f3Desc:
-      "Watch temperatures fall as dusk settles over the valley. Rain can extinguish an exposed campfire mid-cook, forcing you to plan fuel, food, and shelter before night closes in.",
-    f4Title: "A Forgotten 7-Day Cycle",
-    f4Desc:
-      "Explore the N-417FR crash site vertical slice, salvage intact avionics, follow directional compass leads, and uncover what happened before you woke up in the wreckage.",
-
-    ctrlEyebrow: "04 // CONTROLS",
-    ctrlTitle: "Key Bindings",
+    controlsHeading: "CONTROLS",
     kMove: "Move",
     kJump: "Jump",
     kSprint: "Sprint",
     kSneak: "Sneak",
     kInteract: "Interact / Hold to Gather",
     kInv: "Inventory & Crafting",
-    kNote: "Read Recovered Note",
+    kNote: "Read Cockpit Note",
     kAxe: "Equip & Swing Stone Axe",
     kTorch: "Light / Extinguish Torch",
-    kPause: "Pause, Graphics Presets & Save",
+    kPause: "Pause, Graphics & Save",
 
-    specEyebrow: "05 // REQUIREMENTS",
-    specTitle: "System Specs",
-    sOsLabel: "Operating System",
-    sGpuLabel: "Graphics",
-    sGpuVal:
-      "DirectX 12 dedicated GPU — Estimated min RTX 2060 / RX 6600 (Verified on RTX 4070)",
-    sStorageLabel: "Storage",
-    sStorageVal:
-      "~2.2 GB extracted disk space (No Unreal Engine installation required)",
-    sPerfLabel: "Performance Tip",
-    sPerfVal:
-      "Press Esc in-game to switch between Performance, Balanced, and Ultra presets or adjust mouse sensitivity.",
-    sLangLabel: "Current Build Language",
-    sLangVal:
-      "In-game UI & notes are currently in Simplified Chinese. English localization is planned.",
+    sysHeading: "SYSTEM REQUIREMENTS",
+    sysMin: "MINIMUM:",
+    sysRec: "VERIFIED / RECOMMENDED:",
+    sysOsK: "OS:",
+    sysOsK2: "OS:",
+    sysGpuK: "Graphics:",
+    sysGpuK2: "Graphics:",
+    sysDxK: "DirectX:",
+    sysDxK2: "DirectX:",
+    sysDiskK: "Storage:",
+    sysDiskV: "2.2 GB available space",
+    sysMinGpu: "DirectX 12 GPU (Est. RTX 2060 / RX 6600)",
+    sysRecGpu: "NVIDIA RTX 4070 (Tested)",
+    sysNoteK: "Notes:",
+    sysRecNote: "In-game presets available via Esc (Performance / Balanced / Ultra)",
 
-    dlEyebrow: "06 // FREE PLAYABLE DEMO",
-    dlTitle: "Download & Play",
-    dlDesc:
-      "Hosted on GitHub Releases for fast, direct global downloads—no account, no launcher, and no speed limits.",
-    dlBtn: "Download ZIP (Windows 64-bit)",
-    dlAllReleases: "View Release Notes on GitHub",
-    dlHowTitle: "How to Run",
-    dlStep1: "Download the compressed archive from the button on the left.",
-    dlStep2:
-      "Extract it to a short folder path without special characters (for example, C:\\Games\\SilentValley).",
-    dlStep3:
-      "Double-click SilentValley.exe to launch. Auto-save runs every minute, and you can manually save anytime via Esc.",
-    dlUnconfigured:
-      "Developer note: Set githubUser & githubRepo in app.js after publishing your GitHub Release to activate the direct download link.",
-
-    footerTitle: "Silent Valley: Echo 417",
-    footerSub: "Independent Unreal Engine 5 playable vertical slice.",
-    creditsTitle: "Asset Attribution",
+    creditsHeading: "ASSET ATTRIBUTION",
     creditsHeli:
       'Helicopter wreckage adapted from <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">"Helicopter NYPD crash - Project Our Heritage"</a> by Aidin Salsabili, licensed under CC BY (modifications: livery, shape, separated parts).',
-    creditsMega:
-      "Foliage, rocks, and ground surfaces: Quixel Megascans / Megaplants (Fab)."
+    creditsMega: "Foliage, rocks, and ground surfaces: Quixel Megascans / Megaplants (Fab).",
+
+    badge1: "Single-player",
+    badge2: "Free Playable Demo",
+    badge3: "Auto-Save & Manual Save",
+    badge4: "Dynamic Weather & Day/Night",
+    badge5: "DirectX 12 · 3 Quality Presets",
+
+    langCardTitle: "Languages:",
+    langColUi: "Interface",
+    langColSub: "Subtitles",
+    langZh: "Simplified Chinese",
+    langEn: "English",
+    langPlanned: "Planned",
+
+    detTitle: "TITLE:",
+    detGenre: "GENRE:",
+    detGenreV: "Survival, Adventure, Indie",
+    detDev: "DEVELOPER:",
+    detBuild: "VERSION:",
+    detSize: "DOWNLOAD SIZE:",
+    sideDl: "Direct ZIP Download →",
+    sideRel: "View v0.1.0 on GitHub Releases →",
+    sideIssues: "Report a Bug / Share Feedback →",
+
+    footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
+    footerDisclaimer: "Hosted free on GitHub Pages & GitHub Releases. Not affiliated with Valve Corporation or Steam.",
+    shotHintPrefix: "Drop screenshot at "
   },
 
   zh: {
-    brand: "静默山谷",
-    navStory: "坠机点",
-    navGallery: "实机画面",
-    navFeatures: "核心玩法",
-    navControls: "操作与配置",
-    navDownload: "下载试玩",
+    storeBrand: "静默山谷 // 试玩展示页",
+    navStore: "商店页",
+    navAbout: "关于游戏",
+    navSpecs: "系统需求",
+    navRepo: "GITHUB",
 
-    heroBadge: "可玩原型 · UNREAL ENGINE 5 · WINDOWS 64位",
-    titleMain: "静默山谷",
-    titleSub: "417 号回声",
-    heroLead:
-      "一架民用科研涂装直升机焦黑地坠毁在寂静山谷中。醒来后你失去了记忆——收集柴火、在寒雨中守住营火、在荒野里求生，并拼凑出留在这里的真相。",
-    ctaDownload: "下载 Windows 试玩版",
-    ctaExplore: "查看实机画面",
+    crumbAll: "所有游戏",
+    crumbGenre: "荒野生存与悬疑",
+    gameTitle: "静默山谷：417 号回声",
+    hubBtn: "版本发布中心",
 
-    metaBuildLabel: "当前版本",
-    metaSizeLabel: "压缩包体积",
-    metaPlatformLabel: "运行平台",
-    metaLangLabel: "游戏内语言",
-    metaLangVal: "简体中文",
+    capsuleMain: "静默山谷",
+    capsuleSub: "417 号回声",
+    shortDesc:
+      "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
-    storyEyebrow: "01 // 坠机现场记录",
-    storyTitle: "N-417FR 号直升机",
-    storyP1:
-      "民用科研涂装直升机 N-417FR，机身焦黑，尾梁彻底折断。驾驶舱里只有你一个人的痕迹。",
-    storyP2:
-      "飞控模块的指示灯还亮着，没有摔坏，找到甩在一旁的蓝色工具箱就能用扳手拆下。仪表台边塞着一张沾满灰尘的折叠纸条，字迹急促：",
+    metaStatusK: "当前状态：",
+    metaStatusV: "免费可玩 Demo (v0.1)",
+    metaDateK: "发布日期：",
+    metaDateV: "2026 年 12 月 26 日",
+    metaDevK: "开发者：",
+    metaEngineK: "开发引擎：",
 
-    vitalHp: "生命",
-    vitalFood: "饱食",
-    vitalWater: "水分",
-    vitalHeat: "体温",
+    tagsLabel: "该产品的热门用户自定义标签：",
+    tag1: "生存",
+    tag2: "第一人称",
+    tag3: "制作",
+    tag4: "悬疑",
+    tag5: "氛围",
+    tag6: "单人",
+    tag7: "虚幻引擎 5",
+    tag8: "独立",
 
+    btnShare: "复制分享链接",
+    btnCopied: "链接已复制！",
+    btnFeedback: "反馈 Bug / 建议",
+    btnStar: "GitHub 仓库",
+    btnJumpDownload: "直达下载区 ↓",
+
+    demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
+    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.79 GB ZIP）· GitHub Releases 全球高速直连",
+    freeLabel: "免费",
+    btnDownloadNow: "下载",
+    btnReleaseNotes: "版本说明",
+
+    noticeTitle: "运行方式与试玩说明",
+    notice1: "将下载的 ZIP 压缩包解压到路径短、无中文和空格的文件夹（例如 C:\\Games\\SilentValley），双击 SilentValley.exe 即可运行。",
+    notice2: "无需安装虚幻引擎。游戏每分钟自动保存；随时按 Esc 可切换三档画质（流畅 / 均衡 / 极致）、调节鼠标灵敏度或手动存档。",
+    notice3: "语言说明：当前试玩版游戏内界面与纸条为简体中文，后续计划加入英文本地化。",
+
+    aboutHeading: "关于这款游戏",
+    aboutP1:
+      "民用科研涂装直升机 N-417FR 焦黑地坠毁在寂静山谷中，尾梁彻底折断。驾驶舱里只有你一个人的痕迹。飞控模块的指示灯依然亮着，找到甩在一旁的蓝色工具箱就能用扳手拆下。",
     noteQuote:
       "“陈屿，如果第七天到了你又记不起事，记得回东北边的帐篷看第 32 号实验日志。别忘了我们为什么留在这里。”",
     noteAfter: "……陈屿？那是我的名字？",
+    keyFeaturesHeading: "试玩版核心特色",
+    feat1B: "真实的荒野体征管理：",
+    feat1T: "兼顾生命、饱食、水分、体力与体感温度。生吃蘑菇或生兔肉会引发腹痛，淋雨与夜寒会让体温迅速下降。",
+    feat2B: "扎实的手工采集与制作：",
+    feat2T: "收集树枝、石头、松脂和植物纤维，制作石斧砍树、7 分钟松脂火把、草编斗篷、兔皮坎肩、兔子套索以及松脂封缝的接水木桶。",
+    feat3B: "营火烹饪与过夜休息：",
+    feat3T: "添柴续火、烤兔肉与蘑菇、烧开水煮野菜汤回复体温，在温暖中休息至天亮——小心突如其来的暴雨浇灭露天营火。",
+    feat4B: "动态昼夜天气与悬疑主线：",
+    feat4T: "实时昼夜温差变化、山谷风雨、方位指引，以及《静默山谷》开篇坠机点的完整可玩样板。",
 
-    galleryEyebrow: "02 // 山谷实景",
-    galleryTitle: "实机画面预览",
-    galleryDesc: "Unreal Engine 5 实时渲染。点击任意截图可查看大图。",
-    shotPlaceholder: "放入 assets/shot-1.jpg 即可替换",
-    shotPlaceholder2: "放入 assets/shot-2.jpg 即可替换",
-    shotPlaceholder3: "放入 assets/shot-3.jpg 即可替换",
-    shotPlaceholder4: "放入 assets/shot-4.jpg 即可替换",
-    shot1Title: "N-417FR 坠机残骸",
-    shot1Sub: "搜寻工具箱、拆下完好的飞控模块，并发现驾驶舱内的神秘纸条。",
-    shot2Title: "寒夜里的营火",
-    shot2Sub: "添柴续火、烤制兔肉与蘑菇、烧开水煮野菜汤，在温暖中休息至天亮。",
-    shot3Title: "动态昼夜与山谷风雨",
-    shot3Sub: "实时变化的天气与气温；雨水可能浇灭露天的营火，也能用钢杯和木桶接取干净饮水。",
-    shot4Title: "野外采集与手工制作",
-    shot4Sub: "绑制石斧砍树取松脂、搓绳设套索捕兔、缝制草编斗篷与兔皮坎肩御寒。",
-
-    featEyebrow: "03 // 核心机制",
-    featTitle: "在寂静中求生",
-    f1Title: "严酷的荒野体征管理",
-    f1Desc:
-      "兼顾生命、饱食、水分、体力与体感温度。生吃蘑菇或兔肉会引发腹痛，淋雨和寒夜会让体温迅速下降，必须及时升火与穿衣保暖。",
-    f2Title: "扎实的野外采集与制作",
-    f2Desc:
-      "砍伐松树获取原木与松脂，制作能燃烧 7 分钟的火把、草编斗篷、兔皮坎肩、兔子套索，以及用松脂封缝的接水木桶。",
-    f3Title: "动态天气与昼夜轮替",
-    f3Desc:
-      "黄昏降临后气温骤降，突如其来的暴雨会浇灭露天营火。你需要提前规划柴火、食物与落脚点。",
-    f4Title: "第七天的悬疑线索",
-    f4Desc:
-      "探索坠机点可玩样板，跟随方位指引搜寻关键零件与线索，揭开第 32 号实验日志背后的秘密。",
-
-    ctrlEyebrow: "04 // 操作说明",
-    ctrlTitle: "常用按键",
+    controlsHeading: "操作按键",
     kMove: "移动",
     kJump: "跳跃",
     kSprint: "奔跑",
@@ -228,60 +268,210 @@ const I18N = {
     kNote: "阅读纸条",
     kAxe: "拿出石斧并左键挥动",
     kTorch: "点燃 / 熄灭火把",
-    kPause: "暂停菜单、画质设置与手动保存",
+    kPause: "暂停菜单、画质与存档",
 
-    specEyebrow: "05 // 配置要求",
-    specTitle: "运行环境",
-    sOsLabel: "操作系统",
-    sGpuLabel: "显卡要求",
-    sGpuVal: "支持 DirectX 12 的独立显卡 — 预计最低 RTX 2060 / RX 6600（已在 RTX 4070 上实测运行）",
-    sStorageLabel: "硬盘空间",
-    sStorageVal: "解压后约 2.2 GB（开箱即玩，无需安装虚幻引擎）",
-    sPerfLabel: "画质调节",
-    sPerfVal: "觉得卡顿可在游戏内按 Esc，随时切换“流畅 / 均衡 / 极致”画质或调节鼠标灵敏度。",
-    sLangLabel: "当前版本语言",
-    sLangVal: "当前试玩版游戏内文本为简体中文，后续计划支持英文。",
+    sysHeading: "系统需求",
+    sysMin: "最低配置（预计）：",
+    sysRec: "已实测 / 推荐配置：",
+    sysOsK: "操作系统：",
+    sysOsK2: "操作系统：",
+    sysGpuK: "显卡：",
+    sysGpuK2: "显卡：",
+    sysDxK: "DirectX：",
+    sysDxK2: "DirectX：",
+    sysDiskK: "存储空间：",
+    sysDiskV: "需要 2.2 GB 可用空间",
+    sysMinGpu: "支持 DirectX 12 的独立显卡（预计 RTX 2060 / RX 6600）",
+    sysRecGpu: "NVIDIA RTX 4070（已实测运行）",
+    sysNoteK: "备注：",
+    sysRecNote: "游戏内按 Esc 可随时切换“流畅 / 均衡 / 极致”画质",
 
-    dlEyebrow: "06 // 免费试玩版",
-    dlTitle: "下载与运行",
-    dlDesc:
-      "安装包托管在 GitHub Releases，海外全球 CDN 高速直连下载，无需登录账号，无网盘限速。",
-    dlBtn: "下载压缩包（Windows 64位）",
-    dlAllReleases: "前往 GitHub Releases 页面",
-    dlHowTitle: "三步开玩",
-    dlStep1: "点击左侧按钮直接下载游戏压缩包。",
-    dlStep2:
-      "解压到路径短、不含中文和空格的目录（例如 C:\\Games\\SilentValley）。",
-    dlStep3:
-      "双击目录里的 SilentValley.exe 即可开始游玩。游戏每分钟自动保存，也可按 Esc 手动保存。",
-    dlUnconfigured:
-      "开发者提示：发布 GitHub Release 后，请在 app.js 顶部的 SITE_CONFIG 中填入你的 githubUser 和 githubRepo 以启用直链下载。",
-
-    footerTitle: "静默山谷：417 号回声",
-    footerSub: "独立制作的 Unreal Engine 5 坠机点可玩样板。",
-    creditsTitle: "素材与署名",
+    creditsHeading: "素材与署名",
     creditsHeli:
       '直升机残骸改自 <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">“Helicopter NYPD crash - Project Our Heritage”</a>，作者 Aidin Salsabili，许可 CC BY（改动：涂装、形状、拆分零件）。',
-    creditsMega: "树木、岩石与地面素材：Quixel Megascans / Megaplants（Fab）。"
+    creditsMega: "树木、岩石与地面素材：Quixel Megascans / Megaplants（Fab）。",
+
+    badge1: "单人",
+    badge2: "免费可玩 Demo",
+    badge3: "自动保存与手动存档",
+    badge4: "动态天气与昼夜轮替",
+    badge5: "DirectX 12 · 三档画质",
+
+    langCardTitle: "语言：",
+    langColUi: "界面",
+    langColSub: "字幕",
+    langZh: "简体中文",
+    langEn: "英语",
+    langPlanned: "计划支持",
+
+    detTitle: "名称：",
+    detGenre: "类型：",
+    detGenreV: "生存、冒险、独立",
+    detDev: "开发者：",
+    detBuild: "当前版本：",
+    detSize: "压缩包大小：",
+    sideDl: "直接下载压缩包 →",
+    sideRel: "前往 GitHub Releases 查看 v0.1.0 →",
+    sideIssues: "提交 Bug 或试玩反馈 →",
+
+    footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
+    footerDisclaimer: "免费托管于 GitHub Pages 与 GitHub Releases，与 Valve / Steam 无官方关联。",
+    shotHintPrefix: "放入截图即可替换："
   }
 };
 
 let currentLang = "en";
-
-function isConfigured() {
-  return (
-    SITE_CONFIG.githubUser &&
-    SITE_CONFIG.githubUser !== "YOUR_GITHUB_USERNAME" &&
-    SITE_CONFIG.githubRepo
-  );
-}
+let activeSlide = 0;
+const resolvedImages = {};
 
 function getDownloadUrl() {
   return `https://github.com/${SITE_CONFIG.githubUser}/${SITE_CONFIG.githubRepo}/releases/download/${SITE_CONFIG.releaseTag}/${SITE_CONFIG.archiveFileName}`;
 }
 
 function getReleasesUrl() {
-  return `https://github.com/${SITE_CONFIG.githubUser}/${SITE_CONFIG.githubRepo}/releases`;
+  return `https://github.com/${SITE_CONFIG.githubUser}/${SITE_CONFIG.githubRepo}/releases/tag/${SITE_CONFIG.releaseTag}`;
+}
+
+function probeImage(basePath, onFound) {
+  const exts = [".jpg", ".png", ".webp"];
+  let idx = 0;
+  const next = () => {
+    if (idx >= exts.length) return;
+    const url = basePath + exts[idx++];
+    const img = new Image();
+    img.onload = () => onFound(url);
+    img.onerror = next;
+    img.src = url;
+  };
+  next();
+}
+
+function renderStage() {
+  const slide = SLIDES[activeSlide];
+  const stageFrame = document.getElementById("stage-frame");
+  const stageImg = document.getElementById("stage-img");
+  const stageFallback = document.getElementById("stage-fallback");
+  const stageCaption = document.getElementById("stage-caption");
+  const indicator = document.getElementById("slider-thumb-bar");
+
+  const title = currentLang === "zh" ? slide.titleZh : slide.titleEn;
+  stageCaption.textContent = title;
+
+  if (resolvedImages[slide.id]) {
+    stageFrame.classList.add("has-real-img");
+    stageImg.src = resolvedImages[slide.id];
+    stageImg.alt = title;
+  } else {
+    stageFrame.classList.remove("has-real-img");
+    const tip = `${I18N[currentLang].shotHintPrefix}${slide.base}.jpg`;
+    stageFallback.innerHTML = `${slide.svg}<div class="stage-fallback-hud"><span class="stage-fallback-code">${slide.code}</span><span class="stage-fallback-title">${title}</span><span class="stage-fallback-tip">${tip}</span></div>`;
+  }
+
+  document.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === activeSlide);
+    btn.setAttribute("aria-selected", idx === activeSlide ? "true" : "false");
+  });
+
+  if (indicator) {
+    const pct = (activeSlide / SLIDES.length) * 100;
+    indicator.style.width = `${100 / SLIDES.length}%`;
+    indicator.style.left = `${pct}%`;
+  }
+}
+
+function initCarousel() {
+  const strip = document.getElementById("thumb-strip");
+  strip.innerHTML = "";
+
+  SLIDES.forEach((slide, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "thumb-btn";
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-label", slide.titleEn);
+    btn.innerHTML = `${slide.svg}<span class="thumb-num">0${slide.id}</span>`;
+    btn.addEventListener("click", () => {
+      activeSlide = idx;
+      renderStage();
+    });
+    strip.appendChild(btn);
+
+    probeImage(slide.base, (url) => {
+      resolvedImages[slide.id] = url;
+      btn.innerHTML = `<img src="${url}" alt="${slide.titleEn}" /><span class="thumb-num">0${slide.id}</span>`;
+      if (activeSlide === idx) renderStage();
+    });
+  });
+
+  document.getElementById("prev-slide").addEventListener("click", () => {
+    activeSlide = (activeSlide - 1 + SLIDES.length) % SLIDES.length;
+    renderStage();
+  });
+
+  document.getElementById("next-slide").addEventListener("click", () => {
+    activeSlide = (activeSlide + 1) % SLIDES.length;
+    renderStage();
+  });
+
+  // Capsule image probe (assets/capsule.jpg|png|webp or fallback to assets/hero.jpg|png|webp)
+  const capsuleBox = document.getElementById("capsule-box");
+  const capsuleImg = document.getElementById("capsule-img");
+  let capsuleFound = false;
+  probeImage("assets/capsule", (url) => {
+    capsuleFound = true;
+    capsuleImg.src = url;
+    capsuleBox.classList.add("has-capsule");
+  });
+  setTimeout(() => {
+    if (!capsuleFound) {
+      probeImage("assets/hero", (url) => {
+        if (!capsuleFound) {
+          capsuleFound = true;
+          capsuleImg.src = url;
+          capsuleBox.classList.add("has-capsule");
+        }
+      });
+    }
+  }, 250);
+
+  // Lightbox zoom
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const openLightbox = () => {
+    const slide = SLIDES[activeSlide];
+    if (!resolvedImages[slide.id]) return;
+    lightboxImg.src = resolvedImages[slide.id];
+    lightboxCaption.textContent = currentLang === "zh" ? slide.titleZh : slide.titleEn;
+    lightbox.hidden = false;
+  };
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+  };
+
+  document.getElementById("stage-frame").addEventListener("click", openLightbox);
+  document.getElementById("stage-zoom-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openLightbox();
+  });
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    if (lightbox.hidden && e.key === "ArrowRight") {
+      activeSlide = (activeSlide + 1) % SLIDES.length;
+      renderStage();
+    }
+    if (lightbox.hidden && e.key === "ArrowLeft") {
+      activeSlide = (activeSlide - 1 + SLIDES.length) % SLIDES.length;
+      renderStage();
+    }
+  });
+
+  renderStage();
 }
 
 function applyLanguage(lang) {
@@ -300,199 +490,41 @@ function applyLanguage(lang) {
     }
   });
 
-  document.querySelectorAll(".lang-pill").forEach((pill) => {
-    pill.classList.toggle("active", pill.getAttribute("data-lang") === currentLang);
+  document.querySelectorAll(".lang-opt").forEach((opt) => {
+    opt.classList.toggle("active", opt.getAttribute("data-lang") === currentLang);
   });
 
-  const notice = document.getElementById("download-notice");
-  if (notice && !isConfigured()) {
-    notice.hidden = false;
-    notice.textContent = dict.dlUnconfigured;
-  }
+  renderStage();
 }
 
-function initDownloadLinks() {
-  document.getElementById("meta-version").textContent = SITE_CONFIG.displayVersion;
-  document.getElementById("meta-size").textContent = SITE_CONFIG.displaySize;
+function initLinksAndActions() {
+  const dlUrl = getDownloadUrl();
+  const relUrl = getReleasesUrl();
 
-  const dlLink = document.getElementById("primary-download-link");
-  const relLink = document.getElementById("releases-page-link");
-  const notice = document.getElementById("download-notice");
+  document.getElementById("primary-download-link").href = dlUrl;
+  document.getElementById("side-dl-link").href = dlUrl;
+  document.getElementById("releases-page-link").href = relUrl;
+  document.getElementById("side-version").textContent = SITE_CONFIG.displayVersion;
+  document.getElementById("side-size").textContent = SITE_CONFIG.displaySize;
 
-  if (isConfigured()) {
-    dlLink.href = getDownloadUrl();
-    relLink.href = getReleasesUrl();
-    notice.hidden = true;
-  } else {
-    dlLink.href = "#download";
-    dlLink.removeAttribute("target");
-    relLink.href = "#download";
-    relLink.removeAttribute("target");
-    dlLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      notice.hidden = false;
-      notice.textContent = I18N[currentLang].dlUnconfigured;
-    });
-    relLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      notice.hidden = false;
-      notice.textContent = I18N[currentLang].dlUnconfigured;
-    });
-  }
-}
-
-function tryImageExtensions(imgEl, basePath, onLoaded, onAllFailed) {
-  const exts = [".jpg", ".png", ".webp"];
-  let idx = 0;
-
-  const tryNext = () => {
-    if (idx >= exts.length) {
-      onAllFailed();
-      return;
-    }
-    const candidate = basePath + exts[idx++];
-    const probe = new Image();
-    probe.onload = () => {
-      imgEl.src = candidate;
-      onLoaded(candidate);
-    };
-    probe.onerror = tryNext;
-    probe.src = candidate;
-  };
-
-  tryNext();
-}
-
-function initMediaFallbacks() {
-  // Hero background image (auto-activates if assets/hero.{jpg,png,webp} exists)
-  const heroImg = document.getElementById("hero-img");
-  if (heroImg) {
-    tryImageExtensions(
-      heroImg,
-      "assets/hero",
-      () => heroImg.classList.add("is-loaded"),
-      () => {
-        heroImg.style.display = "none";
-      }
-    );
-  }
-
-  // Gallery cards (auto-activate when assets/shot-N.{jpg,png,webp} exists)
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCaption = document.getElementById("lightbox-caption");
-  const lightboxClose = document.getElementById("lightbox-close");
-
-  document.querySelectorAll(".shot-card").forEach((card) => {
-    const img = card.querySelector("img");
-    const shotNum = card.getAttribute("data-shot");
-    if (!img || !shotNum) return;
-
-    tryImageExtensions(
-      img,
-      `assets/shot-${shotNum}`,
-      () => card.classList.add("has-image"),
-      () => {
-        img.style.display = "none";
-      }
-    );
-
-    const openPreview = () => {
-      if (!card.classList.contains("has-image")) return;
-      const title = card.querySelector("strong")?.textContent || "";
-      const sub = card.querySelector("figcaption span")?.textContent || "";
-      lightboxImg.src = img.src;
-      lightboxImg.alt = title;
-      lightboxCaption.textContent = sub ? `${title} — ${sub}` : title;
-      lightbox.hidden = false;
-    };
-
-    card.addEventListener("click", openPreview);
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openPreview();
-      }
-    });
-  });
-
-  const closeLightbox = () => {
-    lightbox.hidden = true;
-    lightboxImg.src = "";
-  };
-
-  lightboxClose.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-  });
-}
-
-function initEmbers() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const canvas = document.getElementById("ember-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-
-  let w = 0;
-  let h = 0;
-  const resize = () => {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  };
-  resize();
-  window.addEventListener("resize", resize);
-
-  const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 48)));
-  const embers = Array.from({ length: count }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    r: Math.random() * 1.6 + 0.6,
-    vy: -(Math.random() * 0.35 + 0.14),
-    vx: (Math.random() - 0.5) * 0.25,
-    alpha: Math.random() * 0.55 + 0.15,
-    phase: Math.random() * Math.PI * 2
-  }));
-
-  let rafId = null;
-  const tick = (t) => {
-    ctx.clearRect(0, 0, w, h);
-    for (const p of embers) {
-      p.y += p.vy;
-      p.x += p.vx + Math.sin(t * 0.0008 + p.phase) * 0.18;
-      if (p.y < -10) {
-        p.y = h + 10;
-        p.x = Math.random() * w;
-      }
-      if (p.x < -10) p.x = w + 10;
-      if (p.x > w + 10) p.x = -10;
-
-      const flicker = 0.7 + 0.3 * Math.sin(t * 0.003 + p.phase);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(242, 134, 39, ${p.alpha * flicker})`;
-      ctx.fill();
-    }
-    rafId = requestAnimationFrame(tick);
-  };
-
-  rafId = requestAnimationFrame(tick);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    } else if (!document.hidden && !rafId) {
-      rafId = requestAnimationFrame(tick);
+  const copyBtn = document.getElementById("copy-link-btn");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      const span = copyBtn.querySelector("span");
+      span.textContent = I18N[currentLang].btnCopied;
+      setTimeout(() => {
+        span.textContent = I18N[currentLang].btnShare;
+      }, 1800);
+    } catch {
+      // Fallback ignored silently
     }
   });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initDownloadLinks();
-  initMediaFallbacks();
-  initEmbers();
+  initLinksAndActions();
+  initCarousel();
 
   const saved = localStorage.getItem("sv_lang");
   applyLanguage(saved || "en");
