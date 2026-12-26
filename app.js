@@ -9,20 +9,10 @@ const SITE_CONFIG = {
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
   displayVersion: "v0.1.0 (Crash Site)",
-  displaySize: "1.79 GB ZIP"
+  displaySize: "1.82 GB ZIP"
 };
 
 const SLIDES = [
-  {
-    id: 0,
-    video: "assets/trailer.mp4",
-    videoSmall: "assets/trailer-720.mp4", // phones and data-saver connections
-    base: "assets/trailer",
-    code: "GAMEPLAY TRAILER",
-    titleEn: "Gameplay Trailer",
-    titleZh: "实机试玩视频",
-    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#0b1014"/></svg>`
-  },
   {
     id: 1,
     base: "assets/shot-1",
@@ -62,30 +52,6 @@ const SLIDES = [
     titleEn: "Recovered Cockpit Note & Valley Exploration",
     titleZh: "驾驶舱神秘纸条与山谷探索",
     svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#161b22"/><stop offset="100%" stop-color="#0b0f14"/></linearGradient></defs><rect width="800" height="450" fill="url(#s5)"/><g transform="translate(230 92) rotate(-2)"><rect width="340" height="250" rx="3" fill="#d8cfba"/><line x1="36" y1="0" x2="36" y2="250" stroke="#a83c34" stroke-opacity="0.35"/><g stroke="#384c66" stroke-opacity="0.2"><line x1="0" y1="54" x2="340" y2="54"/><line x1="0" y1="94" x2="340" y2="94"/><line x1="0" y1="134" x2="340" y2="134"/><line x1="0" y1="174" x2="340" y2="174"/><line x1="0" y1="214" x2="340" y2="214"/></g></g></svg>`
-  },
-  {
-    id: 6,
-    base: "assets/shot-6",
-    code: "SHOT 06 // MORNING FOREST",
-    titleEn: "First Light Through the Pines",
-    titleZh: "林间晨光",
-    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a3222"/><stop offset="100%" stop-color="#0d0f0b"/></linearGradient></defs><rect width="800" height="450" fill="url(#s6)"/></svg>`
-  },
-  {
-    id: 7,
-    base: "assets/shot-7",
-    code: "SHOT 07 // MOUNTAIN LAKE",
-    titleEn: "Clear Skies Over the Mountain Lake",
-    titleZh: "晴日山湖",
-    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b4a63"/><stop offset="100%" stop-color="#0c1a1c"/></linearGradient></defs><rect width="800" height="450" fill="url(#s7)"/></svg>`
-  },
-  {
-    id: 8,
-    base: "assets/shot-8",
-    code: "SHOT 08 // RAIN AT THE WRECK",
-    titleEn: "Rain Falling on the Wreckage",
-    titleZh: "雨中残骸",
-    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27323a"/><stop offset="100%" stop-color="#0b0f0d"/></linearGradient></defs><rect width="800" height="450" fill="url(#s8)"/></svg>`
   }
 ];
 
@@ -132,7 +98,7 @@ const I18N = {
 
     demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.79 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
+      "Free Windows 64-bit vertical slice (1.82 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
     btnDownloadR2: "Download (Cloudflare)",
     btnDownloadMirror: "Mirror (GitHub)",
@@ -224,7 +190,6 @@ const I18N = {
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
     footerDisclaimer: "Hosted free on GitHub Pages & GitHub Releases. Not affiliated with Valve Corporation or Steam.",
-    stageSound: "Sound on",
     shotHintPrefix: "Drop screenshot at "
   },
 
@@ -269,7 +234,7 @@ const I18N = {
     btnJumpDownload: "直达下载区 ↓",
 
     demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
-    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.79 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
+    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.82 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
     btnDownloadR2: "高速下载 (Cloudflare)",
     btnDownloadMirror: "备用线路 (GitHub)",
@@ -354,7 +319,6 @@ const I18N = {
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
     footerDisclaimer: "免费托管于 GitHub Pages 与 GitHub Releases，与 Valve / Steam 无官方关联。",
-    stageSound: "打开声音",
     shotHintPrefix: "放入截图即可替换："
   }
 };
@@ -390,57 +354,6 @@ function probeImage(basePath, onFound) {
   next();
 }
 
-function thumbHtml(slide, picture) {
-  const badge = slide.video
-    ? `<span class="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>`
-    : `<span class="thumb-num">0${slide.id}</span>`;
-  return picture + badge;
-}
-
-// Shows the video on its slide and pauses it everywhere else.
-let shownSlide = -1;
-function renderVideo(slide, title) {
-  const frame = document.getElementById("stage-frame");
-  const video = document.getElementById("stage-video");
-  const entered = shownSlide !== activeSlide;
-  shownSlide = activeSlide;
-  frame.classList.toggle("is-video", Boolean(slide.video));
-  if (!slide.video) {
-    video.pause();
-    return;
-  }
-  video.setAttribute("aria-label", title);
-  if (!video.getAttribute("src")) {
-    const small = Math.min(window.innerWidth, window.screen.width) < 700 || (navigator.connection && navigator.connection.saveData);
-    video.poster = `${slide.base}.jpg`;
-    video.src = small ? slide.videoSmall : slide.video;
-  }
-  if (entered && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.currentTime = 0;
-    video.play().catch(() => {}); // Autoplay blocked: the poster and the controls stay
-  }
-}
-
-function initVideo() {
-  const video = document.getElementById("stage-video");
-  const sound = document.getElementById("stage-sound");
-  const sync = () => {
-    sound.hidden = !video.muted;
-  };
-  sound.addEventListener("click", () => {
-    video.muted = false;
-    if (video.volume === 0) video.volume = 1;
-    video.play().catch(() => {});
-  });
-  video.addEventListener("volumechange", sync);
-  video.addEventListener("ended", () => {
-    if (!SLIDES[activeSlide].video || document.fullscreenElement) return;
-    activeSlide = (activeSlide + 1) % SLIDES.length;
-    renderStage();
-  });
-  sync();
-}
-
 function renderStage() {
   const slide = SLIDES[activeSlide];
   const stageFrame = document.getElementById("stage-frame");
@@ -451,11 +364,8 @@ function renderStage() {
 
   const title = currentLang === "zh" ? slide.titleZh : slide.titleEn;
   stageCaption.textContent = title;
-  renderVideo(slide, title);
 
-  if (slide.video) {
-    // The video element covers the stage
-  } else if (resolvedImages[slide.id]) {
+  if (resolvedImages[slide.id]) {
     stageFrame.classList.add("has-real-img");
     stageImg.src = resolvedImages[slide.id];
     stageImg.alt = title;
@@ -468,11 +378,6 @@ function renderStage() {
   document.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
     btn.classList.toggle("active", idx === activeSlide);
     btn.setAttribute("aria-selected", idx === activeSlide ? "true" : "false");
-    // Slide the strip (not the page) so the active thumbnail stays in view
-    if (idx === activeSlide) {
-      const strip = btn.parentElement;
-      strip.scrollTo({ left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
-    }
   });
 
   if (indicator) {
@@ -492,7 +397,7 @@ function initCarousel() {
     btn.className = "thumb-btn";
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-label", slide.titleEn);
-    btn.innerHTML = thumbHtml(slide, slide.svg);
+    btn.innerHTML = `${slide.svg}<span class="thumb-num">0${slide.id}</span>`;
     btn.addEventListener("click", () => {
       activeSlide = idx;
       renderStage();
@@ -501,7 +406,7 @@ function initCarousel() {
 
     probeImage(slide.base, (url) => {
       resolvedImages[slide.id] = url;
-      btn.innerHTML = thumbHtml(slide, `<img src="${url}" alt="${slide.titleEn}" />`);
+      btn.innerHTML = `<img src="${url}" alt="${slide.titleEn}" /><span class="thumb-num">0${slide.id}</span>`;
       if (activeSlide === idx) renderStage();
     });
   });
@@ -543,7 +448,7 @@ function initCarousel() {
   const lightboxCaption = document.getElementById("lightbox-caption");
   const openLightbox = () => {
     const slide = SLIDES[activeSlide];
-    if (slide.video || !resolvedImages[slide.id]) return;
+    if (!resolvedImages[slide.id]) return;
     lightboxImg.src = resolvedImages[slide.id];
     lightboxCaption.textContent = currentLang === "zh" ? slide.titleZh : slide.titleEn;
     lightbox.hidden = false;
@@ -564,7 +469,6 @@ function initCarousel() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-    if (e.target.id === "stage-video") return; // Arrow keys seek inside the player
     if (lightbox.hidden && e.key === "ArrowRight") {
       activeSlide = (activeSlide + 1) % SLIDES.length;
       renderStage();
@@ -575,7 +479,6 @@ function initCarousel() {
     }
   });
 
-  initVideo();
   renderStage();
 }
 
