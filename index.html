@@ -25,6 +25,7 @@
 
       <nav class="global-nav" aria-label="Main navigation">
         <a href="#top" class="active" data-i18n="navStore">STORE</a>
+        <a href="#updates" data-i18n="navUpdates">UPDATES</a>
         <a href="#about" data-i18n="navAbout">ABOUT</a>
         <a href="#sysreq" data-i18n="navSpecs">SYSTEM SPECS</a>
         <a id="top-github-link" href="https://github.com/SCOFRD/silent-valley-demo" target="_blank" rel="noopener noreferrer" data-i18n="navRepo">GITHUB</a>
@@ -178,7 +179,7 @@
               <div>
                 <h2 class="demo-box-title" data-i18n="demoBoxTitle">Download Silent Valley: Echo 417 Demo</h2>
                 <p class="demo-box-sub" data-i18n="demoBoxSub">
-                  Free Windows 64-bit vertical slice (1.82 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror
+                  Free Windows 64-bit vertical slice (1.88 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror
                 </p>
               </div>
               <div class="win-icon" title="Windows 64-bit" aria-label="Windows">
@@ -202,10 +203,40 @@
             <div class="notice-title" data-i18n="noticeTitle">How to Run &amp; Prototype Notes</div>
             <ul class="notice-list">
               <li data-i18n="notice1">Extract the downloaded ZIP to a short path without special characters (e.g. <code>C:\Games\SilentValley</code>) and double-click <code>SilentValley.exe</code>.</li>
-              <li data-i18n="notice2">No Unreal Engine installation required. Auto-saves every minute; press <code>Esc</code> anytime for graphics presets (Performance / Balanced / Ultra) or manual save.</li>
+              <li data-i18n="notice2">No Unreal Engine installation required. Auto-saves every minute; press <code>Esc</code> anytime for graphics presets (Performance / Balanced / Ultra), DLSS &amp; Frame Generation, or manual save.</li>
               <li data-i18n="notice3"><strong>Language note:</strong> Current playable build UI and cockpit notes are in Simplified Chinese; English localization is planned.</li>
             </ul>
           </div>
+
+          <!-- RECENT UPDATES / CHANGELOG -->
+          <section id="updates" class="store-section">
+            <h2 class="section-bar-title" data-i18n="updatesHeading">RECENT UPDATES</h2>
+            <div class="changelog-list">
+              <article class="changelog-entry is-latest">
+                <div class="changelog-head">
+                  <span class="changelog-ver">v0.2</span>
+                  <span class="changelog-badge" data-i18n="updLatest">LATEST</span>
+                  <span class="changelog-date" data-i18n="updV2Date">Dec 27, 2026</span>
+                </div>
+                <ul class="changelog-items">
+                  <li data-i18n="updV2_1">Added NVIDIA DLSS &amp; Frame Generation toggles in the pause menu for smoother, sharper gameplay.</li>
+                  <li data-i18n="updV2_2">Upgraded campfire, torch, and wreckage fire &amp; smoke visuals.</li>
+                  <li data-i18n="updV2_3">Added wading footsteps, new water splashes, and richer fire &amp; gathering sound effects.</li>
+                  <li data-i18n="updV2_4">Updated the cockpit note with a handwritten style alongside scene and feel refinements.</li>
+                </ul>
+              </article>
+
+              <article class="changelog-entry">
+                <div class="changelog-head">
+                  <span class="changelog-ver">v0.1</span>
+                  <span class="changelog-date" data-i18n="updV1Date">Dec 26, 2026</span>
+                </div>
+                <ul class="changelog-items">
+                  <li data-i18n="updV1_1">First playable Crash Site demo release with survival vitals, campfire cooking, crafting, and dynamic weather.</li>
+                </ul>
+              </article>
+            </div>
+          </section>
 
           <!-- ABOUT THIS GAME -->
           <section id="about" class="store-section">
@@ -296,6 +327,9 @@
             <p class="credits-p" data-i18n="creditsMega">
               Foliage, rocks, and ground surfaces: Quixel Megascans / Megaplants (Fab).
             </p>
+            <p class="credits-p" data-i18n="creditsFont">
+              Handwritten note font: <a href="https://github.com/googlefonts/zhimangxing" target="_blank" rel="noopener noreferrer">Zhi Mang Xing</a> (SIL Open Font License 1.1).
+            </p>
           </section>
         </div>
 
@@ -334,6 +368,12 @@
                 </span>
                 <span class="f-text" data-i18n="badge5">DirectX 12 · 3 Quality Presets</span>
               </div>
+              <div class="f-badge">
+                <span class="f-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="f-text" data-i18n="badge6">NVIDIA DLSS &amp; Frame Generation</span>
+              </div>
             </div>
           </div>
 
@@ -367,13 +407,13 @@
             <div class="detail-line"><span data-i18n="detTitle">TITLE:</span> <strong data-i18n="gameTitle">Silent Valley: Echo 417</strong></div>
             <div class="detail-line"><span data-i18n="detGenre">GENRE:</span> <span class="blue" data-i18n="detGenreV">Survival, Adventure, Indie</span></div>
             <div class="detail-line"><span data-i18n="detDev">DEVELOPER:</span> <a class="blue" href="https://github.com/SCOFRD" target="_blank" rel="noopener noreferrer">SCOFRD</a></div>
-            <div class="detail-line"><span data-i18n="detBuild">VERSION:</span> <span id="side-version">v0.1.0 (Crash Site)</span></div>
-            <div class="detail-line"><span data-i18n="detSize">DOWNLOAD SIZE:</span> <span id="side-size">1.82 GB ZIP</span></div>
+            <div class="detail-line"><span data-i18n="detBuild">VERSION:</span> <span id="side-version">v0.2.0 (Crash Site)</span></div>
+            <div class="detail-line"><span data-i18n="detSize">DOWNLOAD SIZE:</span> <span id="side-size">1.88 GB ZIP</span></div>
 
             <div class="side-links">
               <a id="side-dl-r2" href="#" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideDlR2">Cloudflare R2 Fast Download &rarr;</a>
               <a id="side-dl-gh" href="#" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideDlGh">GitHub Releases Mirror &rarr;</a>
-              <a id="releases-page-link" href="https://github.com/SCOFRD/silent-valley-demo/releases/tag/v0.1.0" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideRel">View v0.1.0 Release Notes &rarr;</a>
+              <a id="releases-page-link" href="https://github.com/SCOFRD/silent-valley-demo/releases/tag/v0.2.0" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideRel">View v0.2.0 Release Notes &rarr;</a>
               <a href="https://github.com/SCOFRD/silent-valley-demo/issues" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideIssues">Report a Bug / Share Feedback &rarr;</a>
             </div>
           </div>
