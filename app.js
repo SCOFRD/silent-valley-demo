@@ -7,6 +7,7 @@ const SITE_CONFIG = {
   githubRepo: "silent-valley-demo",
   releaseTag: "v0.1.0",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
+  cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
   displayVersion: "v0.1.0 (Crash Site)",
   displaySize: "1.79 GB ZIP"
 };
@@ -51,30 +52,6 @@ const SLIDES = [
     titleEn: "Recovered Cockpit Note & Valley Exploration",
     titleZh: "驾驶舱神秘纸条与山谷探索",
     svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#161b22"/><stop offset="100%" stop-color="#0b0f14"/></linearGradient></defs><rect width="800" height="450" fill="url(#s5)"/><g transform="translate(230 92) rotate(-2)"><rect width="340" height="250" rx="3" fill="#d8cfba"/><line x1="36" y1="0" x2="36" y2="250" stroke="#a83c34" stroke-opacity="0.35"/><g stroke="#384c66" stroke-opacity="0.2"><line x1="0" y1="54" x2="340" y2="54"/><line x1="0" y1="94" x2="340" y2="94"/><line x1="0" y1="134" x2="340" y2="134"/><line x1="0" y1="174" x2="340" y2="174"/><line x1="0" y1="214" x2="340" y2="214"/></g></g></svg>`
-  },
-  {
-    id: 6,
-    base: "assets/shot-6",
-    code: "SHOT 06 // MORNING FOREST",
-    titleEn: "First Light Through the Pines",
-    titleZh: "林间晨光",
-    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a3222"/><stop offset="100%" stop-color="#0d0f0b"/></linearGradient></defs><rect width="800" height="450" fill="url(#s6)"/></svg>`
-  },
-  {
-    id: 7,
-    base: "assets/shot-7",
-    code: "SHOT 07 // MOUNTAIN LAKE",
-    titleEn: "Clear Skies Over the Mountain Lake",
-    titleZh: "晴日山湖",
-    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b4a63"/><stop offset="100%" stop-color="#0c1a1c"/></linearGradient></defs><rect width="800" height="450" fill="url(#s7)"/></svg>`
-  },
-  {
-    id: 8,
-    base: "assets/shot-8",
-    code: "SHOT 08 // RAIN AT THE WRECK",
-    titleEn: "Rain Falling on the Wreckage",
-    titleZh: "雨中残骸",
-    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27323a"/><stop offset="100%" stop-color="#0b0f0d"/></linearGradient></defs><rect width="800" height="450" fill="url(#s8)"/></svg>`
   }
 ];
 
@@ -121,10 +98,10 @@ const I18N = {
 
     demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.79 GB ZIP) · Direct high-speed download via GitHub Releases",
+      "Free Windows 64-bit vertical slice (1.79 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
-    btnDownloadNow: "Download",
-    btnReleaseNotes: "Release Info",
+    btnDownloadR2: "Download (Cloudflare)",
+    btnDownloadMirror: "Mirror (GitHub)",
 
     noticeTitle: "How to Run & Prototype Notes",
     notice1:
@@ -206,8 +183,9 @@ const I18N = {
     detDev: "DEVELOPER:",
     detBuild: "VERSION:",
     detSize: "DOWNLOAD SIZE:",
-    sideDl: "Direct ZIP Download →",
-    sideRel: "View v0.1.0 on GitHub Releases →",
+    sideDlR2: "Cloudflare R2 Fast Download →",
+    sideDlGh: "GitHub Releases Mirror →",
+    sideRel: "View v0.1.0 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -256,10 +234,10 @@ const I18N = {
     btnJumpDownload: "直达下载区 ↓",
 
     demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
-    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.79 GB ZIP）· GitHub Releases 全球高速直连",
+    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.79 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
-    btnDownloadNow: "下载",
-    btnReleaseNotes: "版本说明",
+    btnDownloadR2: "高速下载 (Cloudflare)",
+    btnDownloadMirror: "备用线路 (GitHub)",
 
     noticeTitle: "运行方式与试玩说明",
     notice1: "将下载的 ZIP 压缩包解压到路径短、无中文和空格的文件夹（例如 C:\\Games\\SilentValley），双击 SilentValley.exe 即可运行。",
@@ -334,8 +312,9 @@ const I18N = {
     detDev: "开发者：",
     detBuild: "当前版本：",
     detSize: "压缩包大小：",
-    sideDl: "直接下载压缩包 →",
-    sideRel: "前往 GitHub Releases 查看 v0.1.0 →",
+    sideDlR2: "Cloudflare R2 极速下载 →",
+    sideDlGh: "GitHub Releases 备用下载 →",
+    sideRel: "查看 v0.1.0 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
@@ -348,7 +327,12 @@ let currentLang = "en";
 let activeSlide = 0;
 const resolvedImages = {};
 
-function getDownloadUrl() {
+function getR2DownloadUrl() {
+  const base = SITE_CONFIG.cloudflareR2BaseUrl.replace(/\/+$/, "");
+  return `${base}/${SITE_CONFIG.archiveFileName}`;
+}
+
+function getGithubDownloadUrl() {
   return `https://github.com/${SITE_CONFIG.githubUser}/${SITE_CONFIG.githubRepo}/releases/download/${SITE_CONFIG.releaseTag}/${SITE_CONFIG.archiveFileName}`;
 }
 
@@ -394,11 +378,6 @@ function renderStage() {
   document.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
     btn.classList.toggle("active", idx === activeSlide);
     btn.setAttribute("aria-selected", idx === activeSlide ? "true" : "false");
-    // Slide the strip (not the page) so the active thumbnail stays in view
-    if (idx === activeSlide) {
-      const strip = btn.parentElement;
-      strip.scrollTo({ left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
-    }
   });
 
   if (indicator) {
@@ -527,11 +506,14 @@ function applyLanguage(lang) {
 }
 
 function initLinksAndActions() {
-  const dlUrl = getDownloadUrl();
+  const r2Url = getR2DownloadUrl();
+  const ghUrl = getGithubDownloadUrl();
   const relUrl = getReleasesUrl();
 
-  document.getElementById("primary-download-link").href = dlUrl;
-  document.getElementById("side-dl-link").href = dlUrl;
+  document.getElementById("primary-download-link").href = r2Url;
+  document.getElementById("mirror-download-link").href = ghUrl;
+  document.getElementById("side-dl-r2").href = r2Url;
+  document.getElementById("side-dl-gh").href = ghUrl;
   document.getElementById("releases-page-link").href = relUrl;
   document.getElementById("side-version").textContent = SITE_CONFIG.displayVersion;
   document.getElementById("side-size").textContent = SITE_CONFIG.displaySize;
