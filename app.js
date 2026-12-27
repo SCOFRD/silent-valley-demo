@@ -5,11 +5,11 @@
 const SITE_CONFIG = {
   githubUser: "SCOFRD",
   githubRepo: "silent-valley-demo",
-  releaseTag: "v0.3.0",
+  releaseTag: "v0.3.1",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
-  displayVersion: "v0.3.0 (Crash Site)",
-  displaySize: "1.96 GB ZIP"
+  displayVersion: "v0.3.1 (Crash Site)",
+  displaySize: "1.98 GB ZIP"
 };
 
 const SLIDES = [
@@ -117,7 +117,7 @@ const I18N = {
       "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
     metaStatusK: "BUILD STATUS:",
-    metaStatusV: "Free Playable Demo (v0.3)",
+    metaStatusV: "Free Playable Demo (v0.3.1)",
     metaDateK: "RELEASE DATE:",
     metaDateV: "Dec 27, 2026",
     metaDevK: "DEVELOPER:",
@@ -141,7 +141,7 @@ const I18N = {
 
     demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.96 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
+      "Free Windows 64-bit vertical slice (1.98 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
     btnDownloadR2: "Download (Cloudflare)",
     btnDownloadMirror: "Mirror (GitHub)",
@@ -156,6 +156,9 @@ const I18N = {
 
     updatesHeading: "RECENT UPDATES",
     updLatest: "LATEST",
+    updV31Date: "Dec 27, 2026",
+    updV31_1: "Added a full animated survivor character model with walking, running, crouching, and jumping movements.",
+    updV31_2: "Refreshed the title screen and in-game menu layout with cleaner tabs and controls.",
     updV3Date: "Dec 27, 2026",
     updV3_1: "Added new hunting weapons: Stone Spear (thrust or hold Right-Click to throw) and Bow & Arrows.",
     updV3_2: "Added new valley wildlife and waterfowl with rich ambient wing and nature sounds.",
@@ -222,6 +225,8 @@ const I18N = {
     creditsHeli:
       'Helicopter wreckage adapted from <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">"Helicopter NYPD crash - Project Our Heritage"</a> by Aidin Salsabili, licensed under CC BY (modifications: livery, shape, separated parts).',
     creditsMega: "Foliage, rocks, ground surfaces, and bow: Quixel Megascans / Megaplants (Fab).",
+    creditsBody:
+      'Character body, clothing, and backpack adapted from <a href="https://www.fab.com/listings/a0074d85-ecdc-4459-b8dc-d4cc8eae179f" target="_blank" rel="noopener noreferrer">"Free Nomad"</a> by Paul N, licensed under CC BY (modified head and textures).',
     creditsArrow:
       'Wooden arrow adapted from <a href="https://www.fab.com/listings/510123b6-4bbf-4600-af66-5befd56b728d" target="_blank" rel="noopener noreferrer">"Wooden Arrow"</a> by plaggy, licensed under CC BY (modified arrowhead).',
     creditsFont:
@@ -249,7 +254,7 @@ const I18N = {
     detSize: "DOWNLOAD SIZE:",
     sideDlR2: "Cloudflare R2 Fast Download →",
     sideDlGh: "GitHub Releases Mirror →",
-    sideRel: "View v0.3.0 Release Notes →",
+    sideRel: "View v0.3.1 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -277,7 +282,7 @@ const I18N = {
       "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
     metaStatusK: "当前状态：",
-    metaStatusV: "免费可玩 Demo (v0.3)",
+    metaStatusV: "免费可玩 Demo (v0.3.1)",
     metaDateK: "更新日期：",
     metaDateV: "2026 年 12 月 27 日",
     metaDevK: "开发者：",
@@ -300,7 +305,7 @@ const I18N = {
     btnJumpDownload: "直达下载区 ↓",
 
     demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
-    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.96 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
+    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.98 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
     btnDownloadR2: "高速下载 (Cloudflare)",
     btnDownloadMirror: "备用线路 (GitHub)",
@@ -312,6 +317,9 @@ const I18N = {
 
     updatesHeading: "更新日志",
     updLatest: "最新",
+    updV31Date: "2026 年 12 月 27 日",
+    updV31_1: "新增完整人物角色建模及行走、奔跑、潜行、跳跃等全套动作表现。",
+    updV31_2: "焕新主界面与游戏内菜单视觉布局，设置项与交互体验更清爽顺手。",
     updV3Date: "2026 年 12 月 27 日",
     updV3_1: "新增狩猎武器：石矛（左键刺击、按住右键举矛松手投掷）与弓箭（拉弓射击）。",
     updV3_2: "山谷新增野生动物与水鸟生态，加入振翅惊飞、落地等丰富环境音效。",
@@ -374,6 +382,8 @@ const I18N = {
     creditsHeli:
       '直升机残骸改自 <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">“Helicopter NYPD crash - Project Our Heritage”</a>，作者 Aidin Salsabili，许可 CC BY（改动：涂装、形状、拆分零件）。',
     creditsMega: "树木、岩石、地面与弓素材：Quixel Megascans / Megaplants（Fab）。",
+    creditsBody:
+      '人物身体、衣服和背包改自 <a href="https://www.fab.com/listings/a0074d85-ecdc-4459-b8dc-d4cc8eae179f" target="_blank" rel="noopener noreferrer">“Free Nomad”</a>，作者 Paul N，许可 CC BY（换了头，改了贴图）。',
     creditsArrow:
       '木箭改自 <a href="https://www.fab.com/listings/510123b6-4bbf-4600-af66-5befd56b728d" target="_blank" rel="noopener noreferrer">“Wooden Arrow”</a>，作者 plaggy，许可 CC BY（改动：箭头）。',
     creditsFont:
@@ -401,7 +411,7 @@ const I18N = {
     detSize: "压缩包大小：",
     sideDlR2: "Cloudflare R2 极速下载 →",
     sideDlGh: "GitHub Releases 备用下载 →",
-    sideRel: "查看 v0.3.0 版本发布说明 →",
+    sideRel: "查看 v0.3.1 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
@@ -640,7 +650,7 @@ function applyLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (!dict[key]) return;
-    if (key === "creditsHeli" || key === "creditsFont" || key === "creditsArrow") {
+    if (key === "creditsHeli" || key === "creditsFont" || key === "creditsArrow" || key === "creditsBody") {
       el.innerHTML = dict[key];
     } else {
       el.textContent = dict[key];
