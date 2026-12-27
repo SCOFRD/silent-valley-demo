@@ -42,9 +42,9 @@ const SLIDES = [
   {
     id: 3,
     base: "assets/shot-3",
-    code: "SHOT 03 // DYNAMIC WEATHER & LAKE",
-    titleEn: "Shifting Storms, Wind & Mountain Lake",
-    titleZh: "动态风雨天气与山谷湖泊",
+    code: "SHOT 03 // THUNDERSTORM",
+    titleEn: "Lightning Over the Mountain Lake",
+    titleZh: "雷暴中的山湖",
     svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#17232c"/><stop offset="62%" stop-color="#10181d"/><stop offset="100%" stop-color="#090e11"/></linearGradient></defs><rect width="800" height="450" fill="url(#s3)"/><path d="M0 285 L210 235 L420 272 L620 220 L800 262 L800 450 L0 450 Z" fill="#0b1114"/><rect x="0" y="334" width="800" height="116" fill="#0e1920" opacity="0.88"/><g stroke="#9ab4c4" stroke-opacity="0.22" stroke-width="1.2"><line x1="120" y1="20" x2="96" y2="140"/><line x1="280" y1="45" x2="256" y2="175"/><line x1="470" y1="15" x2="446" y2="155"/><line x1="650" y1="35" x2="626" y2="180"/></g></svg>`
   },
   {
@@ -82,10 +82,18 @@ const SLIDES = [
   {
     id: 8,
     base: "assets/shot-8",
-    code: "SHOT 08 // RAIN AT THE WRECK",
-    titleEn: "Rain Falling on the Wreckage",
-    titleZh: "雨中残骸",
+    code: "SHOT 08 // STORM AT THE WRECK",
+    titleEn: "Thunderstorm Over the Wreckage",
+    titleZh: "雷暴夜的残骸",
     svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27323a"/><stop offset="100%" stop-color="#0b0f0d"/></linearGradient></defs><rect width="800" height="450" fill="url(#s8)"/></svg>`
+  },
+  {
+    id: 9,
+    base: "assets/shot-9",
+    code: "SHOT 09 // FOREST STREAM",
+    titleEn: "A Stream Running Through the Woods",
+    titleZh: "林间小溪",
+    svg: `<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><rect width="800" height="450" fill="#0b1014"/></svg>`
   }
 ];
 
