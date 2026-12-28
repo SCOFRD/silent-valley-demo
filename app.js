@@ -5,11 +5,11 @@
 const SITE_CONFIG = {
   githubUser: "SCOFRD",
   githubRepo: "silent-valley-demo",
-  releaseTag: "v0.4.0",
+  releaseTag: "v0.4.1",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
-  displayVersion: "v0.4.0 (Crash Site)",
-  displaySize: "1.83 GB ZIP"
+  displayVersion: "v0.4.1 (Crash Site)",
+  displaySize: "1.84 GB ZIP"
 };
 
 const SLIDES = [
@@ -117,7 +117,7 @@ const I18N = {
       "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
     metaStatusK: "BUILD STATUS:",
-    metaStatusV: "Free Playable Demo (v0.4.0)",
+    metaStatusV: "Free Playable Demo (v0.4.1)",
     metaDateK: "RELEASE DATE:",
     metaDateV: "Dec 28, 2026",
     metaDevK: "DEVELOPER:",
@@ -141,7 +141,7 @@ const I18N = {
 
     demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.83 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
+      "Free Windows 64-bit vertical slice (1.84 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
     btnDownloadR2: "Download (Cloudflare)",
     btnDownloadMirror: "Mirror (GitHub)",
@@ -156,6 +156,10 @@ const I18N = {
 
     updatesHeading: "RECENT UPDATES",
     updLatest: "LATEST",
+    updV41Date: "Dec 28, 2026",
+    updV41_1: "Added Third-Person & Free-Orbit Camera: press V to switch First-Person / Over-the-Shoulder / Front View, scroll to zoom, and hold Left Alt or Middle Mouse to orbit freely with crosshair-aligned aiming.",
+    updV41_2: "Overhauled the handbook, backpack, and hotbar with hand-drawn pencil-watercolor illustrations, Long Cang handwritten script, open canvas pack & leather tool roll, and a leather-belt bottom hotbar.",
+    updV41_3: "Added a Weather & Ground Tuner (T) to preview clear/rain/storm presets and wet ground states, plus tool-break feedback, roof-demolition rain updates, and refined mossy forest rock materials.",
     updV40Date: "Dec 28, 2026",
     updV40_1: "Added the Craft & Build Handbook (B) with 5 tabs, plus buildable Workbenches and Stone Furnaces to burn charcoal, smelt iron ingots, and forge durable Iron Axes & Iron Spears.",
     updV40_2: "Added snap-together modular log cabin building (floors, walls, doorways, and roofs) to shelter you and indoor campfires from rain.",
@@ -207,6 +211,8 @@ const I18N = {
     kNote: "Read Cockpit Note",
     kHotbar: "Quick Hotbar (Axe / Spear / Torch / Bow & Items)",
     kCombat: "Swing / Thrust / Draw Bow · Hold RMB to Throw Spear",
+    kView: "Switch Camera (1st / 3rd / Front) · Hold Alt to Orbit",
+    kTune: "Weather & Ground Tuner",
     kPause: "Pause, Graphics & Save",
 
     sysHeading: "SYSTEM REQUIREMENTS",
@@ -234,7 +240,7 @@ const I18N = {
     creditsArrow:
       'Wooden arrow adapted from <a href="https://www.fab.com/listings/510123b6-4bbf-4600-af66-5befd56b728d" target="_blank" rel="noopener noreferrer">"Wooden Arrow"</a> by plaggy, licensed under CC BY (modified arrowhead).',
     creditsFont:
-      'Handwritten note font: <a href="https://github.com/googlefonts/zhimangxing" target="_blank" rel="noopener noreferrer">Zhi Mang Xing</a> (SIL Open Font License 1.1).',
+      'Handwritten fonts: <a href="https://github.com/googlefonts/zhimangxing" target="_blank" rel="noopener noreferrer">Zhi Mang Xing</a> &amp; <a href="https://fonts.google.com/specimen/Long+Cang" target="_blank" rel="noopener noreferrer">Long Cang</a> (SIL Open Font License 1.1).',
 
     badge1: "Single-player",
     badge2: "Free Playable Demo",
@@ -258,7 +264,7 @@ const I18N = {
     detSize: "DOWNLOAD SIZE:",
     sideDlR2: "Cloudflare R2 Fast Download →",
     sideDlGh: "GitHub Releases Mirror →",
-    sideRel: "View v0.4.0 Release Notes →",
+    sideRel: "View v0.4.1 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -286,7 +292,7 @@ const I18N = {
       "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
     metaStatusK: "当前状态：",
-    metaStatusV: "免费可玩 Demo (v0.4.0)",
+    metaStatusV: "免费可玩 Demo (v0.4.1)",
     metaDateK: "更新日期：",
     metaDateV: "2026 年 12 月 28 日",
     metaDevK: "开发者：",
@@ -309,7 +315,7 @@ const I18N = {
     btnJumpDownload: "直达下载区 ↓",
 
     demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
-    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.83 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
+    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.84 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
     btnDownloadR2: "高速下载 (Cloudflare)",
     btnDownloadMirror: "备用线路 (GitHub)",
@@ -321,6 +327,10 @@ const I18N = {
 
     updatesHeading: "更新日志",
     updLatest: "最新",
+    updV41Date: "2026 年 12 月 28 日",
+    updV41_1: "新增第三人称与自由环视视角：按 V 切换第一人称 / 身后越肩 / 正面视角，滚轮缩放，按住左 Alt 或鼠标中键自由环视，第三人称互动与射击自动按准星指向瞄准。",
+    updV41_2: "制作手册、背包与快捷栏全面手绘化焕新：加入铅笔淡彩实物插画与龙藏体手写字，重做敞口帆布背包、皮质工具卷以及底部皮带扣快捷栏。",
+    updV41_3: "新增天气与地面调试面板（按 T 一键测试晴雨雷暴与地面干湿状态），同时完善工具断裂反馈、拆除屋顶挡雨刷新并更新林地岩块质感。",
     updV40Date: "2026 年 12 月 28 日",
     updV40_1: "新增羊皮纸风格《建造与制作手册》（按 B 打开，含五大分页）及工作台、石砌熔炉，支持烧炭、冶炼粗铁锭并锻造更耐用的铁斧与铁矛。",
     updV40_2: "新增原木模块化木屋建造系统（地板、墙壁、门框墙与屋顶，自动吸附对齐），可亲手搭起遮风挡雨的庇护所并保护室内营火。",
@@ -368,6 +378,8 @@ const I18N = {
     kNote: "阅读纸条",
     kHotbar: "1–8 格快捷物品栏（斧 / 矛 / 火把 / 弓及常用道具）",
     kCombat: "左键挥动、刺击、拉弓 · 按住右键举矛投掷",
+    kView: "切换视角（第一人称 / 身后 / 正面）· 按住 Alt 环视",
+    kTune: "天气与地面调试面板",
     kPause: "暂停菜单、画质与存档",
 
     sysHeading: "系统需求",
@@ -395,7 +407,7 @@ const I18N = {
     creditsArrow:
       '木箭改自 <a href="https://www.fab.com/listings/510123b6-4bbf-4600-af66-5befd56b728d" target="_blank" rel="noopener noreferrer">“Wooden Arrow”</a>，作者 plaggy，许可 CC BY（改动：箭头）。',
     creditsFont:
-      '纸条手写体：<a href="https://github.com/googlefonts/zhimangxing" target="_blank" rel="noopener noreferrer">志莽行书（Zhi Mang Xing）</a>，SIL Open Font License 1.1。',
+      '手写字体：<a href="https://github.com/googlefonts/zhimangxing" target="_blank" rel="noopener noreferrer">志莽行书（Zhi Mang Xing）</a>与 <a href="https://fonts.google.com/specimen/Long+Cang" target="_blank" rel="noopener noreferrer">龙藏体（Long Cang）</a>，SIL Open Font License 1.1。',
 
     badge1: "单人",
     badge2: "免费可玩 Demo",
@@ -419,7 +431,7 @@ const I18N = {
     detSize: "压缩包大小：",
     sideDlR2: "Cloudflare R2 极速下载 →",
     sideDlGh: "GitHub Releases 备用下载 →",
-    sideRel: "查看 v0.4.0 版本发布说明 →",
+    sideRel: "查看 v0.4.1 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
