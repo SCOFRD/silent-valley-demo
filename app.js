@@ -5,11 +5,11 @@
 const SITE_CONFIG = {
   githubUser: "SCOFRD",
   githubRepo: "silent-valley-demo",
-  releaseTag: "v0.3.1",
+  releaseTag: "v0.4.0",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
-  displayVersion: "v0.3.1 (Crash Site)",
-  displaySize: "1.98 GB ZIP"
+  displayVersion: "v0.4.0 (Crash Site)",
+  displaySize: "1.83 GB ZIP"
 };
 
 const SLIDES = [
@@ -117,9 +117,9 @@ const I18N = {
       "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
     metaStatusK: "BUILD STATUS:",
-    metaStatusV: "Free Playable Demo (v0.3.1)",
+    metaStatusV: "Free Playable Demo (v0.4.0)",
     metaDateK: "RELEASE DATE:",
-    metaDateV: "Dec 27, 2026",
+    metaDateV: "Dec 28, 2026",
     metaDevK: "DEVELOPER:",
     metaEngineK: "ENGINE:",
 
@@ -141,7 +141,7 @@ const I18N = {
 
     demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.98 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
+      "Free Windows 64-bit vertical slice (1.83 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
     btnDownloadR2: "Download (Cloudflare)",
     btnDownloadMirror: "Mirror (GitHub)",
@@ -156,6 +156,11 @@ const I18N = {
 
     updatesHeading: "RECENT UPDATES",
     updLatest: "LATEST",
+    updV40Date: "Dec 28, 2026",
+    updV40_1: "Added the Craft & Build Handbook (B) with 5 tabs, plus buildable Workbenches and Stone Furnaces to burn charcoal, smelt iron ingots, and forge durable Iron Axes & Iron Spears.",
+    updV40_2: "Added snap-together modular log cabin building (floors, walls, doorways, and roofs) to shelter you and indoor campfires from rain.",
+    updV40_3: "Added 3 survival difficulty modes (Easy / Normal / Hard), realistic backpack weight & encumbrance, tool durability & repair, item dropping, and an 8-slot quick hotbar (1–8).",
+    updV40_4: "Upgraded spring and lake wading to real-time 2D shallow-water fluid physics (bow wakes, vortices, and foam), added full-body held tool shadows, refined rainy puddles & forest rocks, and fixed a Windows DX12 rain init issue.",
     updV31Date: "Dec 27, 2026",
     updV31_1: "Added a full animated survivor character model with walking, running, crouching, and jumping movements.",
     updV31_2: "Refreshed the title screen and in-game menu layout with cleaner tabs and controls.",
@@ -197,12 +202,11 @@ const I18N = {
     kSprint: "Sprint",
     kSneak: "Sneak",
     kInteract: "Interact / Hold to Gather",
-    kInv: "Inventory & Crafting",
+    kInv: "Open Backpack",
+    kBook: "Craft & Build Handbook",
     kNote: "Read Cockpit Note",
-    kAxe: "Equip & Swing Stone Axe",
-    kSpear: "Stone Spear (Thrust / Hold to Throw)",
-    kTorch: "Light / Extinguish Torch",
-    kBow: "Equip & Draw Bow",
+    kHotbar: "Quick Hotbar (Axe / Spear / Torch / Bow & Items)",
+    kCombat: "Swing / Thrust / Draw Bow · Hold RMB to Throw Spear",
     kPause: "Pause, Graphics & Save",
 
     sysHeading: "SYSTEM REQUIREMENTS",
@@ -224,7 +228,7 @@ const I18N = {
     creditsHeading: "ASSET ATTRIBUTION",
     creditsHeli:
       'Helicopter wreckage adapted from <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">"Helicopter NYPD crash - Project Our Heritage"</a> by Aidin Salsabili, licensed under CC BY (modifications: livery, shape, separated parts).',
-    creditsMega: "Foliage, rocks, ground surfaces, and bow: Quixel Megascans / Megaplants (Fab).",
+    creditsMega: "Foliage, rocks, ground surfaces, bow, workbench, furnace, and cabin materials: Quixel Megascans / Megaplants (Fab).",
     creditsBody:
       'Character body, clothing, and backpack adapted from <a href="https://www.fab.com/listings/a0074d85-ecdc-4459-b8dc-d4cc8eae179f" target="_blank" rel="noopener noreferrer">"Free Nomad"</a> by Paul N, licensed under CC BY (modified head and textures).',
     creditsArrow:
@@ -254,7 +258,7 @@ const I18N = {
     detSize: "DOWNLOAD SIZE:",
     sideDlR2: "Cloudflare R2 Fast Download →",
     sideDlGh: "GitHub Releases Mirror →",
-    sideRel: "View v0.3.1 Release Notes →",
+    sideRel: "View v0.4.0 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -282,9 +286,9 @@ const I18N = {
       "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
     metaStatusK: "当前状态：",
-    metaStatusV: "免费可玩 Demo (v0.3.1)",
+    metaStatusV: "免费可玩 Demo (v0.4.0)",
     metaDateK: "更新日期：",
-    metaDateV: "2026 年 12 月 27 日",
+    metaDateV: "2026 年 12 月 28 日",
     metaDevK: "开发者：",
     metaEngineK: "开发引擎：",
 
@@ -305,7 +309,7 @@ const I18N = {
     btnJumpDownload: "直达下载区 ↓",
 
     demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
-    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.98 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
+    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.83 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
     btnDownloadR2: "高速下载 (Cloudflare)",
     btnDownloadMirror: "备用线路 (GitHub)",
@@ -317,6 +321,11 @@ const I18N = {
 
     updatesHeading: "更新日志",
     updLatest: "最新",
+    updV40Date: "2026 年 12 月 28 日",
+    updV40_1: "新增羊皮纸风格《建造与制作手册》（按 B 打开，含五大分页）及工作台、石砌熔炉，支持烧炭、冶炼粗铁锭并锻造更耐用的铁斧与铁矛。",
+    updV40_2: "新增原木模块化木屋建造系统（地板、墙壁、门框墙与屋顶，自动吸附对齐），可亲手搭起遮风挡雨的庇护所并保护室内营火。",
+    updV40_3: "新增三档生存难度（休闲 / 标准 / 硬核）、真实物品负重与超重反馈、工具耐久条与修理、地面丢弃物品以及 1–8 格快捷物品栏。",
+    updV40_4: "山泉与湖泊涉水升级为实时非线性 2D 浅水流体模拟（弓形波、尾涡与泡沫）；补全第三人称阴影手持工具姿势，优化林地岩块与雨天积水，并修复 Windows DX12 首帧下雨显存初始化问题。",
     updV31Date: "2026 年 12 月 27 日",
     updV31_1: "新增完整人物角色建模及行走、奔跑、潜行、跳跃等全套动作表现。",
     updV31_2: "焕新主界面与游戏内菜单视觉布局，设置项与交互体验更清爽顺手。",
@@ -354,12 +363,11 @@ const I18N = {
     kSprint: "奔跑",
     kSneak: "潜行",
     kInteract: "互动 / 长按采集",
-    kInv: "背包与制作",
+    kInv: "打开背包",
+    kBook: "建造与制作手册",
     kNote: "阅读纸条",
-    kAxe: "拿出石斧并左键挥动",
-    kSpear: "拿出石矛（左键刺 / 右键蓄力投掷）",
-    kTorch: "点燃 / 熄灭火把",
-    kBow: "拿出弓并左键拉弓射击",
+    kHotbar: "1–8 格快捷物品栏（斧 / 矛 / 火把 / 弓及常用道具）",
+    kCombat: "左键挥动、刺击、拉弓 · 按住右键举矛投掷",
     kPause: "暂停菜单、画质与存档",
 
     sysHeading: "系统需求",
@@ -381,7 +389,7 @@ const I18N = {
     creditsHeading: "素材与署名",
     creditsHeli:
       '直升机残骸改自 <a href="https://www.fab.com/listings/bb4a6e03-bcf2-45d7-9beb-286d0a447a54" target="_blank" rel="noopener noreferrer">“Helicopter NYPD crash - Project Our Heritage”</a>，作者 Aidin Salsabili，许可 CC BY（改动：涂装、形状、拆分零件）。',
-    creditsMega: "树木、岩石、地面与弓素材：Quixel Megascans / Megaplants（Fab）。",
+    creditsMega: "弓、工作台、熔炉、木屋建筑、树木、岩石与地面素材：Quixel Megascans / Megaplants（Fab）。",
     creditsBody:
       '人物身体、衣服和背包改自 <a href="https://www.fab.com/listings/a0074d85-ecdc-4459-b8dc-d4cc8eae179f" target="_blank" rel="noopener noreferrer">“Free Nomad”</a>，作者 Paul N，许可 CC BY（换了头，改了贴图）。',
     creditsArrow:
@@ -411,7 +419,7 @@ const I18N = {
     detSize: "压缩包大小：",
     sideDlR2: "Cloudflare R2 极速下载 →",
     sideDlGh: "GitHub Releases 备用下载 →",
-    sideRel: "查看 v0.3.1 版本发布说明 →",
+    sideRel: "查看 v0.4.0 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
