@@ -5,10 +5,10 @@
 const SITE_CONFIG = {
   githubUser: "SCOFRD",
   githubRepo: "silent-valley-demo",
-  releaseTag: "v0.4.1",
+  releaseTag: "v0.4.2",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
-  displayVersion: "v0.4.1 (Crash Site)",
+  displayVersion: "v0.4.2 (Crash Site)",
   displaySize: "1.84 GB ZIP"
 };
 
@@ -117,7 +117,7 @@ const I18N = {
       "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
     metaStatusK: "BUILD STATUS:",
-    metaStatusV: "Free Playable Demo (v0.4.1)",
+    metaStatusV: "Free Playable Demo (v0.4.2)",
     metaDateK: "RELEASE DATE:",
     metaDateV: "Dec 28, 2026",
     metaDevK: "DEVELOPER:",
@@ -156,6 +156,10 @@ const I18N = {
 
     updatesHeading: "RECENT UPDATES",
     updLatest: "LATEST",
+    updV42Date: "Dec 28, 2026",
+    updV42_1: "Fixed and upgraded the character animation system: straightened upright posture, added natural third-person body turning with head tracking, and improved hip/stride warping during strafing and backpedaling.",
+    updV42_2: "Added forward/lateral momentum leaning on starts, stops, and turns, plus natural airborne leg hang, toe drop, and impact-scaled landing recovery.",
+    updV42_3: "Restyled the Weather Tuner (T) as a right-aligned handwritten note with pencil-circled selection, polished hand-drawn UI textures, and rewrote item & survival hints into natural prose.",
     updV41Date: "Dec 28, 2026",
     updV41_1: "Added Third-Person & Free-Orbit Camera: press V to switch First-Person / Over-the-Shoulder / Front View, scroll to zoom, and hold Left Alt or Middle Mouse to orbit freely with crosshair-aligned aiming.",
     updV41_2: "Overhauled the handbook, backpack, and hotbar with hand-drawn pencil-watercolor illustrations, Long Cang handwritten script, open canvas pack & leather tool roll, and a leather-belt bottom hotbar.",
@@ -264,7 +268,7 @@ const I18N = {
     detSize: "DOWNLOAD SIZE:",
     sideDlR2: "Cloudflare R2 Fast Download →",
     sideDlGh: "GitHub Releases Mirror →",
-    sideRel: "View v0.4.1 Release Notes →",
+    sideRel: "View v0.4.2 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -292,7 +296,7 @@ const I18N = {
       "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
     metaStatusK: "当前状态：",
-    metaStatusV: "免费可玩 Demo (v0.4.1)",
+    metaStatusV: "免费可玩 Demo (v0.4.2)",
     metaDateK: "更新日期：",
     metaDateV: "2026 年 12 月 28 日",
     metaDevK: "开发者：",
@@ -327,6 +331,10 @@ const I18N = {
 
     updatesHeading: "更新日志",
     updLatest: "最新",
+    updV42Date: "2026 年 12 月 28 日",
+    updV42_1: "全面修复并升级人物动作系统：矫正上背与颈部姿态消除含胸探头，优化第三人称自由移动自然转向与头部注视，并改进横移、后退与战斗时的胯部转向和步幅扭转。",
+    updV42_2: "新增起步、急停与拐弯时的重心前倾/侧倾反馈，以及腾空时双腿自然下垂、脚尖绷直和按落速缓冲的落地动作。",
+    updV42_3: "天气调试面板（按 T）重做为靠右摆放的手写便条与铅笔圈选样式，同步打磨手绘 UI 贴图并将全套物品说明与生存提示润色为更自然的口语表达。",
     updV41Date: "2026 年 12 月 28 日",
     updV41_1: "新增第三人称与自由环视视角：按 V 切换第一人称 / 身后越肩 / 正面视角，滚轮缩放，按住左 Alt 或鼠标中键自由环视，第三人称互动与射击自动按准星指向瞄准。",
     updV41_2: "制作手册、背包与快捷栏全面手绘化焕新：加入铅笔淡彩实物插画与龙藏体手写字，重做敞口帆布背包、皮质工具卷以及底部皮带扣快捷栏。",
@@ -431,7 +439,7 @@ const I18N = {
     detSize: "压缩包大小：",
     sideDlR2: "Cloudflare R2 极速下载 →",
     sideDlGh: "GitHub Releases 备用下载 →",
-    sideRel: "查看 v0.4.1 版本发布说明 →",
+    sideRel: "查看 v0.4.2 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
