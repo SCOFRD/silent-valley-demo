@@ -1,0 +1,150 @@
+name: Build & Publish Launcher Release + R2 Delta Packs
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_tag:
+        description: "Existing release tag whose ZIP provides the game files"
+        required: true
+        default: "v0.4.2"
+        type: string
+      target_tag:
+        description: "Draft release tag (already containing Launcher.exe) to populate & publish"
+        required: true
+        default: "v0.4.3"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Validate Cloudflare R2 secrets
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          for v in R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET_NAME; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Missing repository secret: $v"
+              exit 1
+            fi
+          done
+
+      - name: Download base game ZIP and Launcher.exe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/work /tmp/update /tmp/out
+          echo "Downloading base ZIP from ${{ inputs.base_tag }}..."
+          gh release download "${{ inputs.base_tag }}" \
+            --repo "${{ github.repository }}" \
+            --pattern "SilentValley-Echo417-Windows-Demo.zip" \
+            --dir /tmp/work
+          echo "Downloading Launcher.exe from ${{ inputs.target_tag }}..."
+          gh release download "${{ inputs.target_tag }}" \
+            --repo "${{ github.repository }}" \
+            --pattern "Launcher.exe" \
+            --dir /tmp/out
+          ls -lh /tmp/work /tmp/out
+
+      - name: Unpack base game and inject Launcher.exe
+        run: |
+          unzip -q /tmp/work/SilentValley-Echo417-Windows-Demo.zip -d /tmp/work/extracted
+          cp /tmp/out/Launcher.exe /tmp/work/extracted/SilentValley/Launcher.exe
+          rm -f /tmp/work/SilentValley-Echo417-Windows-Demo.zip
+          ls -lh /tmp/work/extracted/SilentValley
+
+      - name: Build and run delta chunk publisher
+        run: |
+          dotnet run --project .github/scripts/publish/Publish.csproj -c Release -- \
+            /tmp/work/extracted/SilentValley \
+            /tmp/update \
+            .github/scripts/publish/CHANGELOG.txt \
+            .github/scripts/publish/update_url.txt
+          ls -lh /tmp/update
+          echo "=== latest.txt ==="
+          cat /tmp/update/latest.txt
+          ls -lh /tmp/work/extracted/SilentValley/LauncherData/installed.bin
+
+      - name: Re-pack full ZIP (with Launcher.exe & installed.bin)
+        run: |
+          cd /tmp/work/extracted
+          zip -q -6 -r /tmp/out/SilentValley-Echo417-Windows-Demo.zip SilentValley
+          ls -lh /tmp/out/SilentValley-Echo417-Windows-Demo.zip
+
+      - name: Upload assets to GitHub Release and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Clean any stale manifest/notes/latest/data/zip on draft release
+          for old in $(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name==\"${{ inputs.target_tag }}\") | .assets[] | select(.name != \"Launcher.exe\") | .id"); do
+            echo "Removing stale asset id $old..."
+            gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$old"
+          done
+
+          gh release upload "${{ inputs.target_tag }}" \
+            /tmp/out/SilentValley-Echo417-Windows-Demo.zip \
+            /tmp/update/* \
+            --repo "${{ github.repository }}" \
+            --clobber
+
+          gh release edit "${{ inputs.target_tag }}" \
+            --repo "${{ github.repository }}" \
+            --draft=false
+
+      - name: Upload all assets to Cloudflare R2 (latest.txt LAST)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          shopt -s nullglob
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+
+          aws s3 cp /tmp/out/SilentValley-Echo417-Windows-Demo.zip \
+            "s3://${R2_BUCKET_NAME}/SilentValley-Echo417-Windows-Demo.zip" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type "application/zip" \
+            --content-disposition 'attachment; filename="SilentValley-Echo417-Windows-Demo.zip"'
+
+          aws s3 cp /tmp/out/Launcher.exe \
+            "s3://${R2_BUCKET_NAME}/Launcher.exe" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type "application/octet-stream" \
+            --content-disposition 'attachment; filename="Launcher.exe"' \
+            --cache-control "no-cache, must-revalidate"
+
+          for file in /tmp/update/data_*.bin /tmp/update/manifest_*.bin /tmp/update/notes_*.txt; do
+            name=$(basename "$file")
+            ct="application/octet-stream"
+            [[ "$name" == *.txt ]] && ct="text/plain; charset=utf-8"
+            aws s3 cp "$file" "s3://${R2_BUCKET_NAME}/update/${name}" \
+              --endpoint-url "$ENDPOINT" \
+              --content-type "$ct" \
+              --cache-control "public, max-age=31536000, immutable"
+          done
+
+          aws s3 cp /tmp/update/latest.txt \
+            "s3://${R2_BUCKET_NAME}/update/latest.txt" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type "text/plain; charset=utf-8" \
+            --cache-control "no-cache, no-store, must-revalidate"
+
+          echo "All v0.4.3 assets synced to Cloudflare R2 successfully." >> "$GITHUB_STEP_SUMMARY"
