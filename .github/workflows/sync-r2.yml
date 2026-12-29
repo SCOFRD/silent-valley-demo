@@ -41,18 +41,17 @@ jobs:
             fi
           done
 
-      - name: Download ZIP from GitHub Release
+      - name: Download release assets from GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p /tmp/release
           gh release download "${{ steps.tag.outputs.value }}" \
             --repo "${{ github.repository }}" \
-            --pattern "*.zip" \
             --dir /tmp/release
           ls -lh /tmp/release
 
-      - name: Upload ZIP to Cloudflare R2
+      - name: Upload assets to Cloudflare R2
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -62,7 +61,10 @@ jobs:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
         run: |
+          shopt -s nullglob
           ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+
+          # 1. Full ZIP archives (root of bucket)
           for file in /tmp/release/*.zip; do
             name=$(basename "$file")
             echo "Uploading $name to r2://$R2_BUCKET_NAME/$name ..."
@@ -70,5 +72,39 @@ jobs:
               --endpoint-url "$ENDPOINT" \
               --content-type "application/zip" \
               --content-disposition "attachment; filename=\"${name}\""
-            echo "Uploaded $name successfully." >> "$GITHUB_STEP_SUMMARY"
+            echo "- Uploaded \`${name}\`" >> "$GITHUB_STEP_SUMMARY"
           done
+
+          # 2. Standalone Launcher.exe (root of bucket)
+          if [ -f /tmp/release/Launcher.exe ]; then
+            echo "Uploading Launcher.exe to r2://$R2_BUCKET_NAME/Launcher.exe ..."
+            aws s3 cp /tmp/release/Launcher.exe "s3://${R2_BUCKET_NAME}/Launcher.exe" \
+              --endpoint-url "$ENDPOINT" \
+              --content-type "application/octet-stream" \
+              --content-disposition 'attachment; filename="Launcher.exe"' \
+              --cache-control "no-cache, must-revalidate"
+            echo "- Uploaded \`Launcher.exe\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          # 3. Incremental updater data packs, manifests, and notes (/update/ prefix)
+          for file in /tmp/release/data_*.bin /tmp/release/manifest_*.bin /tmp/release/notes_*.txt; do
+            name=$(basename "$file")
+            ct="application/octet-stream"
+            [[ "$name" == *.txt ]] && ct="text/plain; charset=utf-8"
+            echo "Uploading update/$name to r2://$R2_BUCKET_NAME/update/$name ..."
+            aws s3 cp "$file" "s3://${R2_BUCKET_NAME}/update/${name}" \
+              --endpoint-url "$ENDPOINT" \
+              --content-type "$ct" \
+              --cache-control "public, max-age=31536000, immutable"
+            echo "- Uploaded \`update/${name}\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          # 4. Upload latest.txt LAST so players only see the new version after all packs exist
+          if [ -f /tmp/release/latest.txt ]; then
+            echo "Uploading update/latest.txt (LAST) to r2://$R2_BUCKET_NAME/update/latest.txt ..."
+            aws s3 cp /tmp/release/latest.txt "s3://${R2_BUCKET_NAME}/update/latest.txt" \
+              --endpoint-url "$ENDPOINT" \
+              --content-type "text/plain; charset=utf-8" \
+              --cache-control "no-cache, no-store, must-revalidate"
+            echo "- Uploaded \`update/latest.txt\` (published last)" >> "$GITHUB_STEP_SUMMARY"
+          fi
