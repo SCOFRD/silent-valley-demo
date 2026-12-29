@@ -5,12 +5,12 @@
 const SITE_CONFIG = {
   githubUser: "SCOFRD",
   githubRepo: "silent-valley-demo",
-  releaseTag: "v0.4.3",
+  releaseTag: "v0.4.4",
   launcherFileName: "Launcher.exe",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
-  displayVersion: "v0.4.3 (Crash Site)",
-  displaySize: "140 KB Launcher / 1.84 GB ZIP"
+  displayVersion: "v0.4.4 (Crash Site)",
+  displaySize: "140 KB Launcher / 1.85 GB ZIP"
 };
 
 const SLIDES = [
@@ -118,7 +118,7 @@ const I18N = {
       "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
     metaStatusK: "BUILD STATUS:",
-    metaStatusV: "Free Playable Demo (v0.4.3)",
+    metaStatusV: "Free Playable Demo (v0.4.4)",
     metaDateK: "RELEASE DATE:",
     metaDateV: "Dec 29, 2026",
     metaDevK: "DEVELOPER:",
@@ -149,7 +149,7 @@ const I18N = {
 
     demoBoxTitle: "Download Full Offline Archive (Silent Valley: Echo 417)",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.84 GB ZIP, includes Launcher.exe) · Global CDN via Cloudflare R2 + GitHub Mirror",
+      "Free Windows 64-bit vertical slice (1.85 GB ZIP, includes Launcher.exe) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
     btnDownloadR2: "Download ZIP (Cloudflare)",
     btnDownloadMirror: "Mirror (GitHub)",
@@ -164,6 +164,10 @@ const I18N = {
 
     updatesHeading: "RECENT UPDATES",
     updLatest: "LATEST",
+    updV44Date: "Dec 29, 2026",
+    updV44_1: "Overhauled tree chopping & bucking: horizontal side-swings carve real notches into standing trunks with flying wood chips; felled trees stay on the ground (persisted in saves) and can be split vertically into rolling logs.",
+    updV44_2: "Upgraded volumetric wrap-around 3D torch flames & added a full crouch-and-rub torch dousing animation with sparks, sizzle/dirt audio, and trailing smoke, plus smooth spring return for Free-Orbit camera.",
+    updV44_3: "Added full backpack drag-and-drop (reorder inside pack, swap with 1–8 belt slots, drag outside to drop) and 13 dedicated 3D ground drop models with realistic item scales.",
     updV43Date: "Dec 29, 2026",
     updV43_1: "Added the official Windows Launcher (Launcher.exe, 140 KB) with one-click update checks, in-app changelog viewer, file verification/repair, and direct game launch.",
     updV43_2: "Added content-defined ~128 KB chunk incremental updates over Cloudflare R2 CDN: future versions only download changed blocks with pause/resume and crash-safe replacement while keeping saves intact.",
@@ -282,7 +286,7 @@ const I18N = {
     sideDlLauncher: "Download Launcher.exe (Auto-Update) →",
     sideDlR2: "Cloudflare R2 Full ZIP Download →",
     sideDlGh: "GitHub Releases Mirror →",
-    sideRel: "View v0.4.3 Release Notes →",
+    sideRel: "View v0.4.4 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -310,7 +314,7 @@ const I18N = {
       "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
     metaStatusK: "当前状态：",
-    metaStatusV: "免费可玩 Demo (v0.4.3)",
+    metaStatusV: "免费可玩 Demo (v0.4.4)",
     metaDateK: "更新日期：",
     metaDateV: "2026 年 12 月 29 日",
     metaDevK: "开发者：",
@@ -339,7 +343,7 @@ const I18N = {
     btnLauncherGh: "备用线路 (GitHub)",
 
     demoBoxTitle: "下载完整离线压缩包（静默山谷：417 号回声）",
-    demoBoxSub: "免费 Windows 64位 完整离线包（1.84 GB ZIP，已内置 Launcher.exe）· Cloudflare 全球高速 + GitHub 备用线路",
+    demoBoxSub: "免费 Windows 64位 完整离线包（1.85 GB ZIP，已内置 Launcher.exe）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
     btnDownloadR2: "完整包高速下载 (Cloudflare)",
     btnDownloadMirror: "备用线路 (GitHub)",
@@ -351,6 +355,10 @@ const I18N = {
 
     updatesHeading: "更新日志",
     updLatest: "最新",
+    updV44Date: "2026 年 12 月 29 日",
+    updV44_1: "砍树与倒木劈砍全面重做：砍站立的树改为横抡斧头并在树干实时切出豁口、飞溅木屑；倒下的树会留在地面（支持存档），走近树干可竖劈成滚落的原木。",
+    updV44_2: "升级紧贴火把头包裹燃烧的三维火把火焰，并新增蹲地将火把头杵进泥土/水里碾灭的完整动作（火星、呲声与余烟）；第三人称自由环视松手后改为平滑弹性回正。",
+    updV44_3: "背包全面支持拖拽交互（包内排序、与 1–8 皮带快捷栏互拖、拖出包外直接丢弃），并新增 13 种专属 3D 掉落物模型与真实尺寸匹配（同步修正旧存档过大的石头）。",
     updV43Date: "2026 年 12 月 29 日",
     updV43_1: "新增官方 Windows 启动器（Launcher.exe，仅 140 KB），支持一键检查更新、在窗口内查看更新日志、校验修复游戏文件并直接启动游戏。",
     updV43_2: "接入基于内容切块（约 128 KB）的 Cloudflare R2 增量自动更新：以后更新只下载改动的数据块，支持断点续传与断电续换，游戏存档不受影响。",
@@ -465,7 +473,7 @@ const I18N = {
     sideDlLauncher: "下载官方启动器 Launcher.exe →",
     sideDlR2: "Cloudflare R2 完整包下载 →",
     sideDlGh: "GitHub Releases 备用下载 →",
-    sideRel: "查看 v0.4.3 版本发布说明 →",
+    sideRel: "查看 v0.4.4 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
