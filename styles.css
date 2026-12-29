@@ -725,8 +725,12 @@ code {
   background: linear-gradient(135deg, var(--demo-bg-start) 0%, var(--demo-bg-end) 100%);
   border-radius: 4px;
   padding: 1.15rem 1.25rem 2.3rem;
-  margin-bottom: 0.7rem;
+  margin-bottom: 1.45rem;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+}
+
+.demo-purchase-box.is-launcher {
+  border: 1px solid rgba(102, 192, 244, 0.35);
 }
 
 .demo-box-top {

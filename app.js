@@ -5,11 +5,12 @@
 const SITE_CONFIG = {
   githubUser: "SCOFRD",
   githubRepo: "silent-valley-demo",
-  releaseTag: "v0.4.2",
+  releaseTag: "v0.4.3",
+  launcherFileName: "Launcher.exe",
   archiveFileName: "SilentValley-Echo417-Windows-Demo.zip",
   cloudflareR2BaseUrl: "https://pub-1b050fc138eb4d65818fbff5a9fa199d.r2.dev",
-  displayVersion: "v0.4.2 (Crash Site)",
-  displaySize: "1.84 GB ZIP"
+  displayVersion: "v0.4.3 (Crash Site)",
+  displaySize: "140 KB Launcher / 1.84 GB ZIP"
 };
 
 const SLIDES = [
@@ -117,9 +118,9 @@ const I18N = {
       "A first-person wilderness survival and mystery vertical slice built in Unreal Engine 5. Wake beside the charred wreckage of helicopter N-417FR, keep your campfire alive through freezing rain, craft tools, and uncover Experiment Log #32.",
 
     metaStatusK: "BUILD STATUS:",
-    metaStatusV: "Free Playable Demo (v0.4.2)",
+    metaStatusV: "Free Playable Demo (v0.4.3)",
     metaDateK: "RELEASE DATE:",
-    metaDateV: "Dec 28, 2026",
+    metaDateV: "Dec 29, 2026",
     metaDevK: "DEVELOPER:",
     metaEngineK: "ENGINE:",
 
@@ -139,23 +140,34 @@ const I18N = {
     btnStar: "GitHub Repository",
     btnJumpDownload: "Jump to Download ↓",
 
-    demoBoxTitle: "Download Silent Valley: Echo 417 Demo",
+    launcherBoxTitle: "Download Official Launcher (Recommended · Auto-Update)",
+    launcherBoxSub:
+      "140 KB standalone Launcher.exe · Auto-downloads full game or delta-updates existing installs via Cloudflare R2",
+    launcherTag: "140 KB",
+    btnLauncherR2: "Download Launcher (Cloudflare)",
+    btnLauncherGh: "Mirror (GitHub)",
+
+    demoBoxTitle: "Download Full Offline Archive (Silent Valley: Echo 417)",
     demoBoxSub:
-      "Free Windows 64-bit vertical slice (1.84 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror",
+      "Free Windows 64-bit vertical slice (1.84 GB ZIP, includes Launcher.exe) · Global CDN via Cloudflare R2 + GitHub Mirror",
     freeLabel: "Free",
-    btnDownloadR2: "Download (Cloudflare)",
+    btnDownloadR2: "Download ZIP (Cloudflare)",
     btnDownloadMirror: "Mirror (GitHub)",
 
-    noticeTitle: "How to Run & Prototype Notes",
+    noticeTitle: "How to Run & Auto-Update Notes",
     notice1:
-      "Extract the downloaded ZIP to a short path without special characters (e.g. C:\\Games\\SilentValley) and double-click SilentValley.exe.",
+      "Launcher (Recommended): Put Launcher.exe in an empty short path (e.g. C:\\Games\\SilentValley) to auto-download the game, or drop it into an existing game folder next to SilentValley.exe for fast delta updates (keeps saves, supports pause/resume).",
     notice2:
-      "No Unreal Engine installation required. Auto-saves every minute; press Esc anytime for graphics presets (Performance / Balanced / Ultra), DLSS & Frame Generation, or manual save.",
+      "Full ZIP: Extract to a short ASCII path and launch Launcher.exe (for future one-click delta updates) or SilentValley.exe. No Unreal Engine required; press Esc anytime for graphics presets, DLSS & Frame Generation, or manual save.",
     notice3:
       "Language note: Current playable build UI and cockpit notes are in Simplified Chinese; English localization is planned.",
 
     updatesHeading: "RECENT UPDATES",
     updLatest: "LATEST",
+    updV43Date: "Dec 29, 2026",
+    updV43_1: "Added the official Windows Launcher (Launcher.exe, 140 KB) with one-click update checks, in-app changelog viewer, file verification/repair, and direct game launch.",
+    updV43_2: "Added content-defined ~128 KB chunk incremental updates over Cloudflare R2 CDN: future versions only download changed blocks with pause/resume and crash-safe replacement while keeping saves intact.",
+    updV43_3: "Existing players can drop standalone Launcher.exe next to SilentValley.exe to delta-update; new players can run Launcher.exe in an empty folder or download the updated full ZIP (now bundled with Launcher.exe).",
     updV42Date: "Dec 28, 2026",
     updV42_1: "Fixed and upgraded the character animation system: straightened upright posture, added natural third-person body turning with head tracking, and improved hip/stride warping during strafing and backpedaling.",
     updV42_2: "Added forward/lateral momentum leaning on starts, stops, and turns, plus natural airborne leg hang, toe drop, and impact-scaled landing recovery.",
@@ -252,6 +264,7 @@ const I18N = {
     badge4: "Dynamic Weather & Day/Night",
     badge5: "DirectX 12 · 3 Quality Presets",
     badge6: "NVIDIA DLSS · Frame Gen · Reflex",
+    badge7: "Delta Auto-Update Launcher",
 
     langCardTitle: "Languages:",
     langColUi: "Interface",
@@ -266,9 +279,10 @@ const I18N = {
     detDev: "DEVELOPER:",
     detBuild: "VERSION:",
     detSize: "DOWNLOAD SIZE:",
-    sideDlR2: "Cloudflare R2 Fast Download →",
+    sideDlLauncher: "Download Launcher.exe (Auto-Update) →",
+    sideDlR2: "Cloudflare R2 Full ZIP Download →",
     sideDlGh: "GitHub Releases Mirror →",
-    sideRel: "View v0.4.2 Release Notes →",
+    sideRel: "View v0.4.3 Release Notes →",
     sideIssues: "Report a Bug / Share Feedback →",
 
     footerCopy: "© 2026 Silent Valley: Echo 417 — Independent Unreal Engine 5 Playable Demo by SCOFRD.",
@@ -296,9 +310,9 @@ const I18N = {
       "基于 Unreal Engine 5 打造的第一人称荒野生存与悬疑可玩样板。醒来在焦黑的 N-417FR 直升机残骸旁，收集柴火、在寒雨中守住营火、制作工具，并拼凑出第 32 号实验日志背后的真相。",
 
     metaStatusK: "当前状态：",
-    metaStatusV: "免费可玩 Demo (v0.4.2)",
+    metaStatusV: "免费可玩 Demo (v0.4.3)",
     metaDateK: "更新日期：",
-    metaDateV: "2026 年 12 月 28 日",
+    metaDateV: "2026 年 12 月 29 日",
     metaDevK: "开发者：",
     metaEngineK: "开发引擎：",
 
@@ -318,19 +332,29 @@ const I18N = {
     btnStar: "GitHub 仓库",
     btnJumpDownload: "直达下载区 ↓",
 
-    demoBoxTitle: "下载 静默山谷：417 号回声 Demo",
-    demoBoxSub: "免费 Windows 64位 坠机点可玩样板（1.84 GB ZIP）· Cloudflare 全球高速 + GitHub 备用线路",
+    launcherBoxTitle: "下载官方启动器（推荐 · 增量自动更新）",
+    launcherBoxSub: "仅 140 KB 独立 Launcher.exe · 新玩家空文件夹双击自动拉取完整游戏；老玩家放进旧目录双击一键增量更新",
+    launcherTag: "140 KB",
+    btnLauncherR2: "下载启动器 (Cloudflare)",
+    btnLauncherGh: "备用线路 (GitHub)",
+
+    demoBoxTitle: "下载完整离线压缩包（静默山谷：417 号回声）",
+    demoBoxSub: "免费 Windows 64位 完整离线包（1.84 GB ZIP，已内置 Launcher.exe）· Cloudflare 全球高速 + GitHub 备用线路",
     freeLabel: "免费",
-    btnDownloadR2: "高速下载 (Cloudflare)",
+    btnDownloadR2: "完整包高速下载 (Cloudflare)",
     btnDownloadMirror: "备用线路 (GitHub)",
 
-    noticeTitle: "运行方式与试玩说明",
-    notice1: "将下载的 ZIP 压缩包解压到路径短、无中文和空格的文件夹（例如 C:\\Games\\SilentValley），双击 SilentValley.exe 即可运行。",
-    notice2: "无需安装虚幻引擎。游戏每分钟自动保存；随时按 Esc 可切换三档画质、开启 DLSS 与帧生成、调节鼠标灵敏度或手动存档。",
+    noticeTitle: "运行方式与自动更新说明",
+    notice1: "推荐（启动器增量更新）：下载仅 140 KB 的 Launcher.exe——新玩家放进空文件夹（如 C:\\Games\\SilentValley）双击自动拉取完整游戏；老玩家直接放进旧版游戏文件夹（与 SilentValley.exe 同级）双击即可增量更新，保留存档、支持断点续传。",
+    notice2: "完整离线包：解压到路径短、无中文空格的文件夹后，双击 Launcher.exe（后续一键增量更新）或 SilentValley.exe 运行。无需安装虚幻引擎，按 Esc 可换画质、开 DLSS 与帧生成或手动存档。",
     notice3: "语言说明：当前试玩版游戏内界面与纸条为简体中文，后续计划加入英文本地化。",
 
     updatesHeading: "更新日志",
     updLatest: "最新",
+    updV43Date: "2026 年 12 月 29 日",
+    updV43_1: "新增官方 Windows 启动器（Launcher.exe，仅 140 KB），支持一键检查更新、在窗口内查看更新日志、校验修复游戏文件并直接启动游戏。",
+    updV43_2: "接入基于内容切块（约 128 KB）的 Cloudflare R2 增量自动更新：以后更新只下载改动的数据块，支持断点续传与断电续换，游戏存档不受影响。",
+    updV43_3: "老玩家只需单独下载 Launcher.exe 放进旧版目录双击即可自动升至最新；新玩家可空目录直接用启动器下载，也可下载已内置启动器的完整离线压缩包。",
     updV42Date: "2026 年 12 月 28 日",
     updV42_1: "全面修复并升级人物动作系统：矫正上背与颈部姿态消除含胸探头，优化第三人称自由移动自然转向与头部注视，并改进横移、后退与战斗时的胯部转向和步幅扭转。",
     updV42_2: "新增起步、急停与拐弯时的重心前倾/侧倾反馈，以及腾空时双腿自然下垂、脚尖绷直和按落速缓冲的落地动作。",
@@ -423,6 +447,7 @@ const I18N = {
     badge4: "动态天气与昼夜轮替",
     badge5: "DirectX 12 · 三档画质",
     badge6: "支持 NVIDIA DLSS · 帧生成 · Reflex",
+    badge7: "官方启动器 · 增量自动更新",
 
     langCardTitle: "语言：",
     langColUi: "界面",
@@ -437,9 +462,10 @@ const I18N = {
     detDev: "开发者：",
     detBuild: "当前版本：",
     detSize: "压缩包大小：",
-    sideDlR2: "Cloudflare R2 极速下载 →",
+    sideDlLauncher: "下载官方启动器 Launcher.exe →",
+    sideDlR2: "Cloudflare R2 完整包下载 →",
     sideDlGh: "GitHub Releases 备用下载 →",
-    sideRel: "查看 v0.4.2 版本发布说明 →",
+    sideRel: "查看 v0.4.3 版本发布说明 →",
     sideIssues: "提交 Bug 或试玩反馈 →",
 
     footerCopy: "© 2026 静默山谷：417 号回声 — 由 SCOFRD 独立制作的 Unreal Engine 5 可玩样板。",
@@ -460,6 +486,15 @@ function getR2DownloadUrl() {
 
 function getGithubDownloadUrl() {
   return `https://github.com/${SITE_CONFIG.githubUser}/${SITE_CONFIG.githubRepo}/releases/download/${SITE_CONFIG.releaseTag}/${SITE_CONFIG.archiveFileName}`;
+}
+
+function getR2LauncherUrl() {
+  const base = SITE_CONFIG.cloudflareR2BaseUrl.replace(/\/+$/, "");
+  return `${base}/${SITE_CONFIG.launcherFileName}`;
+}
+
+function getGithubLauncherUrl() {
+  return `https://github.com/${SITE_CONFIG.githubUser}/${SITE_CONFIG.githubRepo}/releases/download/${SITE_CONFIG.releaseTag}/${SITE_CONFIG.launcherFileName}`;
 }
 
 function getReleasesUrl() {
@@ -695,8 +730,13 @@ function applyLanguage(lang) {
 function initLinksAndActions() {
   const r2Url = getR2DownloadUrl();
   const ghUrl = getGithubDownloadUrl();
+  const r2LauncherUrl = getR2LauncherUrl();
+  const ghLauncherUrl = getGithubLauncherUrl();
   const relUrl = getReleasesUrl();
 
+  document.getElementById("launcher-download-r2").href = r2LauncherUrl;
+  document.getElementById("launcher-download-gh").href = ghLauncherUrl;
+  document.getElementById("side-dl-launcher").href = r2LauncherUrl;
   document.getElementById("primary-download-link").href = r2Url;
   document.getElementById("mirror-download-link").href = ghUrl;
   document.getElementById("side-dl-r2").href = r2Url;

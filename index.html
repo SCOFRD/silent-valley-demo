@@ -117,11 +117,11 @@
           <div class="meta-rows">
             <div class="meta-row">
               <span class="meta-k" data-i18n="metaStatusK">BUILD STATUS:</span>
-              <span class="meta-v blue" data-i18n="metaStatusV">Free Playable Demo (v0.4.2)</span>
+              <span class="meta-v blue" data-i18n="metaStatusV">Free Playable Demo (v0.4.3)</span>
             </div>
             <div class="meta-row">
               <span class="meta-k" data-i18n="metaDateK">RELEASE DATE:</span>
-              <span class="meta-v" data-i18n="metaDateV">Dec 28, 2026</span>
+              <span class="meta-v" data-i18n="metaDateV">Dec 29, 2026</span>
             </div>
             <div class="meta-row">
               <span class="meta-k" data-i18n="metaDevK">DEVELOPER:</span>
@@ -173,13 +173,38 @@
       <div class="content-columns">
         <!-- LEFT COLUMN -->
         <div class="left-col">
-          <!-- Iconic Steam Green Demo Box -->
-          <section id="download-box" class="demo-purchase-box">
+          <!-- Official Launcher Box (Recommended: Auto-Update) -->
+          <section id="download-box" class="demo-purchase-box is-launcher">
             <div class="demo-box-top">
               <div>
-                <h2 class="demo-box-title" data-i18n="demoBoxTitle">Download Silent Valley: Echo 417 Demo</h2>
+                <h2 class="demo-box-title" data-i18n="launcherBoxTitle">Download Official Launcher (Recommended · Auto-Update)</h2>
+                <p class="demo-box-sub" data-i18n="launcherBoxSub">
+                  140 KB standalone Launcher.exe · Auto-downloads full game or delta-updates existing installs via Cloudflare R2
+                </p>
+              </div>
+              <div class="win-icon" title="Windows 64-bit" aria-label="Windows">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 3.5L10.8 2.3V11.3H2V3.5ZM11.9 2.1L22 0.7V11.3H11.9V2.1ZM2 12.4H10.8V21.5L2 20.3V12.4ZM11.9 12.4H22V23L11.9 21.6V12.4Z"/></svg>
+              </div>
+            </div>
+
+            <div class="demo-action-dock">
+              <div class="demo-price-tag" data-i18n="launcherTag">140 KB</div>
+              <a id="launcher-download-r2" href="#" class="steam-green-btn" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="btnLauncherR2">Download Launcher (Cloudflare)</span>
+              </a>
+              <a id="launcher-download-gh" href="#" class="steam-cyan-btn" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="btnLauncherGh">Mirror (GitHub)</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Iconic Steam Green Demo Box (Full Offline ZIP) -->
+          <section class="demo-purchase-box">
+            <div class="demo-box-top">
+              <div>
+                <h2 class="demo-box-title" data-i18n="demoBoxTitle">Download Full Offline Archive (Silent Valley: Echo 417)</h2>
                 <p class="demo-box-sub" data-i18n="demoBoxSub">
-                  Free Windows 64-bit vertical slice (1.84 GB ZIP) · Global CDN via Cloudflare R2 + GitHub Mirror
+                  Free Windows 64-bit vertical slice (1.84 GB ZIP, includes Launcher.exe) · Global CDN via Cloudflare R2 + GitHub Mirror
                 </p>
               </div>
               <div class="win-icon" title="Windows 64-bit" aria-label="Windows">
@@ -190,7 +215,7 @@
             <div class="demo-action-dock">
               <div class="demo-price-tag" data-i18n="freeLabel">Free</div>
               <a id="primary-download-link" href="#" class="steam-green-btn" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="btnDownloadR2">Download (Cloudflare)</span>
+                <span data-i18n="btnDownloadR2">Download ZIP (Cloudflare)</span>
               </a>
               <a id="mirror-download-link" href="#" class="steam-cyan-btn" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="btnDownloadMirror">Mirror (GitHub)</span>
@@ -200,10 +225,10 @@
 
           <!-- Notice Banner (Install instructions & UI Language note) -->
           <div class="steam-notice-box">
-            <div class="notice-title" data-i18n="noticeTitle">How to Run &amp; Prototype Notes</div>
+            <div class="notice-title" data-i18n="noticeTitle">How to Run &amp; Auto-Update Notes</div>
             <ul class="notice-list">
-              <li data-i18n="notice1">Extract the downloaded ZIP to a short path without special characters (e.g. <code>C:\Games\SilentValley</code>) and double-click <code>SilentValley.exe</code>.</li>
-              <li data-i18n="notice2">No Unreal Engine installation required. Auto-saves every minute; press <code>Esc</code> anytime for graphics presets (Performance / Balanced / Ultra), DLSS &amp; Frame Generation, or manual save.</li>
+              <li data-i18n="notice1"><strong>Launcher (Recommended):</strong> Put <code>Launcher.exe</code> in an empty short path (e.g. <code>C:\Games\SilentValley</code>) to auto-download the game, or drop it into an existing game folder next to <code>SilentValley.exe</code> for fast delta updates (keeps saves, supports pause/resume).</li>
+              <li data-i18n="notice2"><strong>Full ZIP:</strong> Extract to a short ASCII path and launch <code>Launcher.exe</code> (for future one-click delta updates) or <code>SilentValley.exe</code>. No Unreal Engine required; press <code>Esc</code> anytime for graphics presets, DLSS &amp; Frame Generation, or manual save.</li>
               <li data-i18n="notice3"><strong>Language note:</strong> Current playable build UI and cockpit notes are in Simplified Chinese; English localization is planned.</li>
             </ul>
           </div>
@@ -214,8 +239,20 @@
             <div class="changelog-list">
               <article class="changelog-entry is-latest">
                 <div class="changelog-head">
-                  <span class="changelog-ver">v0.4.2</span>
+                  <span class="changelog-ver">v0.4.3</span>
                   <span class="changelog-badge" data-i18n="updLatest">LATEST</span>
+                  <span class="changelog-date" data-i18n="updV43Date">Dec 29, 2026</span>
+                </div>
+                <ul class="changelog-items">
+                  <li data-i18n="updV43_1">Added the official Windows Launcher (Launcher.exe, 140 KB) with one-click update checks, in-app changelog viewer, file verification/repair, and direct game launch.</li>
+                  <li data-i18n="updV43_2">Added content-defined ~128 KB chunk incremental updates over Cloudflare R2 CDN: future versions only download changed blocks with pause/resume and crash-safe replacement while keeping saves intact.</li>
+                  <li data-i18n="updV43_3">Existing players can drop standalone Launcher.exe next to SilentValley.exe to delta-update; new players can run Launcher.exe in an empty folder or download the updated full ZIP (now bundled with Launcher.exe).</li>
+                </ul>
+              </article>
+
+              <article class="changelog-entry">
+                <div class="changelog-head">
+                  <span class="changelog-ver">v0.4.2</span>
                   <span class="changelog-date" data-i18n="updV42Date">Dec 28, 2026</span>
                 </div>
                 <ul class="changelog-items">
@@ -443,6 +480,12 @@
                 </span>
                 <span class="f-text" data-i18n="badge6">NVIDIA DLSS · Frame Gen · Reflex</span>
               </div>
+              <div class="f-badge">
+                <span class="f-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                </span>
+                <span class="f-text" data-i18n="badge7">Delta Auto-Update Launcher</span>
+              </div>
             </div>
           </div>
 
@@ -476,13 +519,14 @@
             <div class="detail-line"><span data-i18n="detTitle">TITLE:</span> <strong data-i18n="gameTitle">Silent Valley: Echo 417</strong></div>
             <div class="detail-line"><span data-i18n="detGenre">GENRE:</span> <span class="blue" data-i18n="detGenreV">Survival, Adventure, Indie</span></div>
             <div class="detail-line"><span data-i18n="detDev">DEVELOPER:</span> <a class="blue" href="https://github.com/SCOFRD" target="_blank" rel="noopener noreferrer">SCOFRD</a></div>
-            <div class="detail-line"><span data-i18n="detBuild">VERSION:</span> <span id="side-version">v0.4.2 (Crash Site)</span></div>
-            <div class="detail-line"><span data-i18n="detSize">DOWNLOAD SIZE:</span> <span id="side-size">1.84 GB ZIP</span></div>
+            <div class="detail-line"><span data-i18n="detBuild">VERSION:</span> <span id="side-version">v0.4.3 (Crash Site)</span></div>
+            <div class="detail-line"><span data-i18n="detSize">DOWNLOAD SIZE:</span> <span id="side-size">140 KB Launcher / 1.84 GB ZIP</span></div>
 
             <div class="side-links">
-              <a id="side-dl-r2" href="#" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideDlR2">Cloudflare R2 Fast Download &rarr;</a>
+              <a id="side-dl-launcher" href="#" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideDlLauncher">Download Launcher.exe (Auto-Update) &rarr;</a>
+              <a id="side-dl-r2" href="#" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideDlR2">Cloudflare R2 Full ZIP Download &rarr;</a>
               <a id="side-dl-gh" href="#" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideDlGh">GitHub Releases Mirror &rarr;</a>
-              <a id="releases-page-link" href="https://github.com/SCOFRD/silent-valley-demo/releases/tag/v0.4.2" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideRel">View v0.4.2 Release Notes &rarr;</a>
+              <a id="releases-page-link" href="https://github.com/SCOFRD/silent-valley-demo/releases/tag/v0.4.3" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideRel">View v0.4.3 Release Notes &rarr;</a>
               <a href="https://github.com/SCOFRD/silent-valley-demo/issues" class="side-link-btn" target="_blank" rel="noopener noreferrer" data-i18n="sideIssues">Report a Bug / Share Feedback &rarr;</a>
             </div>
           </div>
