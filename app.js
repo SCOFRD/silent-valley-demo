@@ -16,8 +16,8 @@ const SITE_CONFIG = {
 const SLIDES = [
   {
     id: 0,
-    video: "assets/trailer.mp4",
-    videoSmall: "assets/trailer-720.mp4", // phones and data-saver connections
+    video: "assets/trailer.mp4?v=20270102",
+    videoSmall: "assets/trailer-720.mp4?v=20270102", // phones and data-saver connections
     base: "assets/trailer",
     code: "GAMEPLAY TRAILER",
     titleEn: "Gameplay Trailer",
@@ -555,7 +555,7 @@ function renderVideo(slide, title) {
   video.setAttribute("aria-label", title);
   if (!video.getAttribute("src")) {
     const small = Math.min(window.innerWidth, window.screen.width) < 700 || (navigator.connection && navigator.connection.saveData);
-    video.poster = `${slide.base}.jpg`;
+    video.poster = `${slide.base}.jpg?v=20270102`;
     video.src = small ? slide.videoSmall : slide.video;
   }
   if (entered && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
